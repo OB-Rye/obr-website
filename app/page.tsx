@@ -417,7 +417,7 @@ export default function HomePage() {
 
                 <p className="text-base text-slate-700 leading-relaxed bg-gradient-to-r from-slate-50 to-blue-50/50 border-l-4 border-emerald-500 pl-6 py-3 rounded-r-lg shadow-sm">
                   <span className="font-semibold text-slate-800 text-lg sm:text-base">
-                    Drawing on my 20 years in Silicon Valley
+                    Drawing on my 15 years in Silicon Valley
                   </span>{" "}
                   <span className="text-lg md:text-base">
                     — and leadership roles across the US, Europe, Asia, and as CEO in Singapore.
