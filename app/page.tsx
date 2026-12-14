@@ -893,7 +893,7 @@ export default function HomePage() {
                 {/* Reduced heading size on mobile from text-2xl to text-lg */}
                 <h3 className="text-lg sm:text-2xl font-bold mb-2">
                   <span className="text-orange-600">Half-Day Briefing:</span>{" "}
-                  <span className="text-slate-900">Cultural Awareness for Global Decision-Maker</span>
+                  <span className="text-slate-900">Cultural Awareness for Global Decision-Makers</span>
                 </h3>
                 <p className="text-base text-slate-600 italic mb-6">Interactive & Engaging Deep Dive</p>
 
@@ -1004,7 +1004,7 @@ export default function HomePage() {
                     <span className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0">✓</span>
                     {/* Reduced text size on mobile from text-slate-700 to text-slate-600 */}
                     <span className="text-slate-600">
-                      4 weeks of online learning (4 hours per weekly) covering 8 key topics in depth.
+                      4 weeks of online learning (4 hours per week) covering 8 key topics in depth.
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
@@ -1498,7 +1498,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-500">
-            <p>&copy; 2025 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
+            <p>&copy; 2027 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
           </div>
         </div>
       </footer>

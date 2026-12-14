@@ -305,7 +305,7 @@ export default function AboutPage() {
 
                 <div className="space-y-6 text-lg text-slate-700 leading-relaxed">
                   <p>
-                    <span className="font-bold text-slate-900">Cisco executive for two decades</span>, leading global
+                    <span className="font-bold text-slate-900">18 years at Cisco</span> as an executive, leading global
                     organizations from Silicon Valley.
                   </p>
 
@@ -643,7 +643,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-500">
-            <p>&copy; 2025 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
+            <p>&copy; 2027 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
           </div>
         </div>
       </footer>
