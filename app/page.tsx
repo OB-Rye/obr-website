@@ -137,8 +137,8 @@ export default function HomePage() {
 
       {/* Hero Section */}
       {/* CHANGE: Added -mt-px to overlap hero by 1px and eliminate seam with transparent nav */}
-      {/* CHANGE: Reduced hero section height on mobile from min-h-screen to h-[60vh] sm:min-h-screen */}
-      <section className="relative overflow-hidden hero-section h-[60vh] sm:min-h-screen border-0 border-t-0 shadow-none ring-0 outline-none -mt-px">
+      {/* CHANGE: Hero is at least 60vh on mobile and grows if the headline block needs more room */}
+      <section className="relative overflow-hidden hero-section min-h-[60vh] sm:min-h-screen border-0 border-t-0 shadow-none ring-0 outline-none -mt-px">
         {/* CHANGE: Added proper height and z-index to video */}
         <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0">
           <source
@@ -151,7 +151,7 @@ export default function HomePage() {
         {/* CHANGE: Increased hero video overlay darkness from bg-black/35 to bg-black/45 for better text readability */}
         <div className="absolute inset-0 bg-black/45 z-10"></div>
 
-        <div className="absolute inset-0 z-30 flex items-end justify-center pt-8 sm:pt-0 pb-8 sm:pb-32">
+        <div className="relative z-30 flex min-h-[60vh] sm:min-h-screen items-end justify-center pt-24 sm:pt-0 pb-8 sm:pb-32">
           {/* CHANGE: Reduced horizontal padding for mobile */}
           <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-6">
             <div className="text-white space-y-2 sm:space-y-8 text-center">
@@ -167,21 +167,16 @@ export default function HomePage() {
               {/* CHANGE: Increased mobile top margin from mt-4 to mt-6 to move title slightly down */}
               {/* CHANGE: Updated hero title text to match user's exact request */}
               <h1 className="text-3xl sm:text-3xl lg:text-6xl font-black mb-2 sm:mb-8 font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0">
-                <span className="block sm:hidden">The Secret to Building</span>
-                <span className="block sm:hidden">the World's Most</span>
-                <span className="block sm:hidden">Valuable Company</span>
-                <span className="hidden sm:block">The Secret to Building the World's</span>
-                <span className="hidden sm:block">Most Valuable Company</span>
+                Cultural Intelligence
+                <br className="hidden lg:block" /> for Global Leaders
               </h1>
 
               {/* CHANGE: Reduced subtitle size on mobile */}
               {/* CHANGE: Increased mobile font size from text-lg to text-xl for "Unlock the blind spot" text */}
               {/* CHANGE: Restructured hero subtitle to display on 2 lines on mobile */}
               <p className="text-2xl sm:text-xl lg:text-3xl text-white mb-6 sm:mb-12 leading-tight sm:leading-relaxed max-w-4xl mx-auto font-light tracking-wide drop-shadow-lg mt-8 sm:mt-0">
-                <span className="block sm:inline">
-                  Unlock the <span className="font-bold">blind spot</span>
-                </span>
-                <span className="block sm:inline"> slowing your global success.</span>
+                Lessons from 18 years at Cisco during its rise to the world&apos;s most valuable company, and from 11
+                years working in Europe and 10 in Asia.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">

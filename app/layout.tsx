@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://obrye.global/",
     siteName: "Ole Bent Rye",
-    title: "The Secret to Building the World’s Most Valuable Company",
+    title: "Cultural Intelligence for Global Leaders",
     description: "Unlock the blind spot slowing your global success.",
     images: [
       {
         url: "/images/obr-social-share-v3.png?v=1", // updated social image
         width: 1200,
         height: 630,
-        alt: "Ole Bent Rye — The Secret to Building the World’s Most Valuable Company",
+        alt: "Ole Bent Rye — Cultural Intelligence for Global Leaders",
       },
     ],
   },
