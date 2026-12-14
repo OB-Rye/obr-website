@@ -239,7 +239,7 @@ export default function AboutPage() {
 
                 <div className="text-center group">
                   <div className="w-24 h-24 bg-gradient-to-br from-red-500 via-orange-400 to-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300">
-                    <span className="text-white text-4xl font-black">15</span>
+                    <span className="text-white text-4xl font-black">11</span>
                   </div>
                   <h3 className="text-2xl font-bold bg-gradient-to-br from-red-500 via-orange-400 to-yellow-400 bg-clip-text text-transparent mb-2">
                     Years in Europe
@@ -305,7 +305,7 @@ export default function AboutPage() {
 
                 <div className="space-y-6 text-lg text-slate-700 leading-relaxed">
                   <p>
-                    <span className="font-bold text-slate-900">Cisco executive for two decades</span>, leading global
+                    <span className="font-bold text-slate-900">18 years at Cisco</span> as an executive, leading global
                     organizations from Silicon Valley.
                   </p>
 
@@ -643,7 +643,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-500">
-            <p>&copy; 2025 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
+            <p>&copy; 2027 Ole Bent Rye. All rights reserved. Built with Cultural Intelligence.</p>
           </div>
         </div>
       </footer>
