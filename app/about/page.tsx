@@ -239,7 +239,7 @@ export default function AboutPage() {
 
                 <div className="text-center group">
                   <div className="w-24 h-24 bg-gradient-to-br from-red-500 via-orange-400 to-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300">
-                    <span className="text-white text-4xl font-black">15</span>
+                    <span className="text-white text-4xl font-black">11</span>
                   </div>
                   <h3 className="text-2xl font-bold bg-gradient-to-br from-red-500 via-orange-400 to-yellow-400 bg-clip-text text-transparent mb-2">
                     Years in Europe
