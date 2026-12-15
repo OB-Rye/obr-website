@@ -176,8 +176,7 @@ export default function HomePage() {
               {/* CHANGE: Increased mobile font size from text-lg to text-xl for "Unlock the blind spot" text */}
               {/* CHANGE: Restructured hero subtitle to display on 2 lines on mobile */}
               <p className="text-2xl sm:text-xl lg:text-3xl text-white mb-6 sm:mb-12 leading-tight sm:leading-relaxed max-w-4xl mx-auto font-light tracking-wide drop-shadow-lg mt-8 sm:mt-0">
-                Real-world lessons from 18 years at Cisco and decades of leading international business across Europe,
-                America and Asia.
+                18 years at Cisco. Decades of leadership across Europe, America and Asia.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
