@@ -139,7 +139,7 @@ export default function HomePage() {
       {/* Hero Section */}
       {/* CHANGE: Added -mt-px to overlap hero by 1px and eliminate seam with transparent nav */}
       {/* CHANGE: Hero is at least 60vh on mobile and grows if the headline block needs more room */}
-      <section className="relative overflow-hidden hero-section min-h-[60vh] sm:min-h-screen border-0 border-t-0 shadow-none ring-0 outline-none -mt-px">
+      <section className="relative overflow-hidden hero-section min-h-svh sm:min-h-screen border-0 border-t-0 shadow-none ring-0 outline-none -mt-px">
         {/* CHANGE: Added proper height and z-index to video */}
         <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0">
           <source
@@ -152,42 +152,30 @@ export default function HomePage() {
         {/* CHANGE: Increased hero video overlay darkness from bg-black/35 to bg-black/45 for better text readability */}
         <div className="absolute inset-0 bg-black/45 z-10"></div>
 
-        <div className="relative z-30 flex min-h-[60vh] sm:min-h-screen items-end justify-center pt-24 sm:pt-0 pb-8 sm:pb-32">
+        <div className="relative z-30 flex min-h-svh sm:min-h-screen items-end justify-center pt-24 sm:pt-0 pb-8 sm:pb-32">
           {/* CHANGE: Reduced horizontal padding for mobile */}
           <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-6">
-            <div className="text-white space-y-2 sm:space-y-8 text-center">
-              {/* CHANGE: Reduced text size on mobile */}
-              {/* CHANGE: Completely removed mobile bottom margin from mb-1 to mb-0 to bring text elements closer together */}
-              <p className="text-sm sm:text-base lg:text-xl font-semibold text-cyan-300 tracking-widest uppercase mb-0 sm:mb-4">
-                INSIGHT FROM SILICON VALLEY
-              </p>
-
-              {/* CHANGE: Significantly reduced hero heading size on mobile */}
-              {/* CHANGE: Increased mobile font size from text-3xl to text-4xl for better prominence */}
-              {/* CHANGE: Restructured hero title to display on 3 lines on mobile */}
-              {/* CHANGE: Increased mobile top margin from mt-4 to mt-6 to move title slightly down */}
-              {/* CHANGE: Updated hero title text to match user's exact request */}
-              <h1 className="text-3xl sm:text-3xl lg:text-6xl font-black mb-2 sm:mb-8 font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0 lg:whitespace-nowrap">
+            <div className="text-white text-center">
+              <h1 className="text-3xl sm:text-3xl lg:text-6xl font-black font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0 lg:whitespace-nowrap">
                 Master Culture.{" "}
                 <br className="lg:hidden" />
                 <span className="text-[#F5C518]">Win Globally.</span>
               </h1>
 
-              {/* CHANGE: Reduced subtitle size on mobile */}
-              {/* CHANGE: Increased mobile font size from text-lg to text-xl for "Unlock the blind spot" text */}
-              {/* CHANGE: Restructured hero subtitle to display on 2 lines on mobile */}
-              <p className="text-2xl sm:text-xl lg:text-3xl text-white mb-6 sm:mb-12 leading-tight sm:leading-relaxed max-w-4xl lg:max-w-5xl mx-auto font-light tracking-wide drop-shadow-lg mt-8 sm:mt-0">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-xl font-semibold text-cyan-300 tracking-widest uppercase">
+                INSIGHT FROM SILICON VALLEY
+              </p>
+
+              <p className="mt-7 sm:mt-10 text-2xl sm:text-xl lg:text-3xl text-white leading-tight sm:leading-relaxed max-w-4xl lg:max-w-5xl mx-auto font-light tracking-wide drop-shadow-lg">
                 <span className="block font-semibold">18 years at Cisco.</span>
                 <span className="block">Decades of leadership across Europe, America and Asia.</span>
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                {/* CHANGE: Reduced button size on mobile */}
-                {/* CHANGE: Added mt-4 to move button slightly down and wrapped in link to /contact */}
-                <a href="/contact" className="mt-4">
+              <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="/contact">
                   <Button
                     size="lg"
-                    className="bg-gradient-to-r from-slate-800 via-slate-700 to-slate-600 hover:from-slate-900 hover:via-slate-800 hover:to-slate-700 text-white border-0 shadow-2xl text-base sm:text-lg px-6 py-3 sm:px-12 sm:py-6 rounded-full font-semibold tracking-wide transform hover:scale-105 transition-all duration-300"
+                    className="bg-[#F5C518] text-[#081422] hover:bg-[#E8B40E] border-0 shadow-[0_8px_22px_rgba(8,20,34,0.32)] text-base sm:text-lg px-6 py-3 sm:px-12 sm:py-6 rounded-full font-bold tracking-wide transition-colors duration-200"
                   >
                     Book Free Strategy Call
                   </Button>
