@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { CulturalPaths } from "@/components/cultural-paths"
 import { GlobalExperience } from "@/components/global-experience"
 import { useState } from "react"
 
@@ -188,114 +189,7 @@ export default function HomePage() {
 
       <GlobalExperience />
 
-      {/* Personal Cisco Experience Section */}
-      {/* CHANGE: Reduced vertical padding on mobile */}
-      <section className="py-6 sm:py-12 bg-gradient-to-b from-slate-50 via-gray-50 to-slate-100 text-slate-900">
-        {/* CHANGE: Reduced horizontal padding for mobile */}
-        <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-6">
-          <div className="w-full flex justify-center">
-            <div className="max-w-4xl text-center">
-              <p className="text-base sm:text-2xl lg:text-4xl font-black tracking-tight leading-tight mb-8 text-slate-700">
-                <span className="block text-center">
-                  <span className="text-xl sm:text-2xl lg:text-4xl font-black tracking-tight leading-tight bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent drop-shadow-lg">
-                    Cultural barriers kill deals and teams.
-                  </span>
-                </span>
-                <span className="block mt-4 text-center">
-                  <span className="text-xl sm:text-2xl lg:text-4xl font-black tracking-tight leading-tight bg-gradient-to-r from-emerald-600 to-green-700 bg-clip-text text-transparent drop-shadow-lg">
-                    Cultural intelligence builds trust and success.
-                  </span>
-                </span>
-              </p>
-
-              {/* CHANGE: Removed empty box that was under "Cultural intelligence builds trust and success" text */}
-
-              {/* CHANGE: Restructured "OBR's Three Proven Paths" section with single parent wrapper */}
-              <div className="relative w-full max-w-6xl mx-auto overflow-hidden rounded-3xl bg-white/10 backdrop-blur-md ring-2 ring-white/20 shadow-xl p-6 sm:p-8 md:p-10 space-y-6 md:space-y-8">
-                {/* CHANGE: Moved heading inside wrapper with normalized spacing */}
-                {/* CHANGE: Added mb-3 md:mb-4 to create subtle spacing between heading and cards */}
-                <h3 className="text-slate-900 mt-0 mb-3 md:mb-4 text-center">
-                  <span className="block sm:inline text-[20px] sm:text-xl lg:text-2xl font-bold">
-                    OBR's Three Proven Paths:
-                  </span>
-                  <span className="block sm:inline text-lg sm:text-xl lg:text-2xl font-bold">
-                    {" "}
-                    Turn Culture into Your Competitive Edge
-                  </span>
-                </h3>
-
-                {/* CHANGE: Moved 3-card grid inside wrapper with responsive grid classes */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                  <div className="bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 overflow-hidden">
-                        <img
-                          src="/professional-seminar-presentation-with-speaker-and.jpg"
-                          alt="Seminar illustration"
-                          className="w-12 h-12 object-contain"
-                        />
-                      </div>
-                      <h4 className="text-[28px] sm:text-[24px] md:text-xl font-bold text-blue-700 mb-3">Seminars</h4>
-                      <p className="text-slate-700 text-base sm:text-sm leading-relaxed">
-                        High-energy, practical sessions that give leaders and teams the tools to navigate culture with
-                        confidence.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-purple-50 to-pink-100 border-2 border-purple-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 overflow-hidden">
-                        <img
-                          src="/one-on-one-coaching-session-with-mentor-and-mentee.jpg"
-                          alt="Coaching illustration"
-                          className="w-12 h-12 object-contain"
-                        />
-                      </div>
-                      <h4 className="text-[28px] sm:text-[24px] md:text-xl font-bold text-purple-700 mb-3">Coaching</h4>
-                      <p className="text-slate-700 text-base sm:text-sm leading-relaxed">
-                        Tailored one-to-one or small-group guidance to sharpen your cultural intelligence and leadership
-                        edge.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 overflow-hidden">
-                        <img
-                          src="/business-consulting-meeting-with-charts-and-strate.jpg"
-                          alt="Consulting illustration"
-                          className="w-12 h-12 object-contain"
-                        />
-                      </div>
-                      <h4 className="text-[28px] sm:text-[24px] md:text-xl font-bold text-green-700 mb-3">
-                        Consulting
-                      </h4>
-                      <p className="text-slate-700 text-base sm:text-sm leading-relaxed">
-                        Deep partnership to solve cross-border challenges, align teams, and unlock global opportunities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* CHANGE: Moved purple tagline inside wrapper with normalized spacing */}
-                <div className="flex items-center justify-center gap-3 text-lg font-medium mt-0 mb-0">
-                  <div className="text-center">
-                    <p className="text-xl sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight leading-tight">
-                      <span className="block sm:inline">Whether you want inspiration,</span>
-                      <span className="block sm:inline"> transformation,</span>
-                      <span className="block sm:inline"> or hands-on solutions</span>
-                      <span className="block mt-2">—these offerings give you a direct path</span>
-                      <span className="block sm:inline"> to global success.</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CulturalPaths />
 
       {/* Silicon Valley Proven Leadership Section */}
       {/* Reduced vertical padding from py-24 to py-16 on mobile */}
