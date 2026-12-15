@@ -59,7 +59,7 @@ const keyCities: KeyCity[] = [
   { name: "Singapore", lat: 1.35, lon: 103.82, primary: true, label: { x: 80.4, y: 63.6, anchor: "start" } },
   { name: "Beijing", lat: 39.9, lon: 116.41, label: { x: 80.7, y: 23.6, anchor: "end" } },
   { name: "Tokyo", lat: 35.68, lon: 139.65, label: { x: 90.2, y: 28.4, anchor: "start" } },
-  { name: "Sydney", lat: -33.87, lon: 151.21, label: { x: 90.5, y: 84.2, anchor: "end" } },
+  { name: "Sydney", lat: -33.87, lon: 151.21, primary: true, label: { x: 90.5, y: 84.2, anchor: "end" } },
 ]
 
 const otherLocations: Place[] = [

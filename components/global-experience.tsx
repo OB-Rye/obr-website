@@ -9,7 +9,7 @@ const stats = [
     value: (
       <>
         <span className="block whitespace-nowrap">
-          <span className="text-[#F5C518]">7</span>{" "}
+          <span className="text-[#F5C518]">6</span>{" "}
           <span className="text-base font-medium text-slate-100 sm:text-lg lg:text-xl">countries</span>
         </span>
         <span className="mt-1.5 block whitespace-nowrap">
@@ -381,8 +381,8 @@ function MapScroller() {
         )}
       </div>
       {canScroll && showText && (
-        <p className="mt-3 text-center text-sm font-semibold tracking-wide text-[#F5C518] min-[1120px]:hidden">
-          Swipe to explore <span className="obr-swipe-hint inline-block">→</span>
+        <p className="mx-auto mt-3 max-w-md px-4 text-center text-sm font-semibold leading-snug tracking-wide text-[#F5C518] min-[1120px]:hidden">
+          Swipe to explore where I lived and <span className="whitespace-nowrap">worked <span className="obr-swipe-hint inline-block">→</span></span>
         </p>
       )}
     </div>

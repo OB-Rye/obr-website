@@ -423,7 +423,7 @@ export default function HomePage() {
                 </p>
 
                 <p className="text-lg md:text-base text-slate-700 leading-relaxed">
-                  After living in <span className="font-bold text-slate-900">7 countries</span> across{" "}
+                  After living in <span className="font-bold text-slate-900">6 countries</span> across{" "}
                   <span className="font-bold text-slate-900">3 continents</span> and working in more than{" "}
                   <span className="font-bold text-slate-900">75 markets</span>, I've decoded the invisible patterns that
                   separate global winners from those who struggle.
