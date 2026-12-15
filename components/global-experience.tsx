@@ -30,10 +30,24 @@ const stats = [
   },
 ]
 
+function Chevron({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+      {direction === "right" ? (
+        <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  )
+}
+
 function MapScroller() {
   const scrollerRef = useRef<HTMLDivElement>(null)
+  const stopPanRef = useRef<() => void>(() => {})
   const [canScroll, setCanScroll] = useState(false)
-  const [hint, setHint] = useState(true)
+  const [showText, setShowText] = useState(true)
+  const [edges, setEdges] = useState({ left: false, right: true })
 
   useEffect(() => {
     const el = scrollerRef.current
@@ -52,24 +66,36 @@ function MapScroller() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let frame = 0
     let stopped = false
-    let expected = el.scrollLeft
+    let showLeft = el.scrollLeft > 16
+    let showRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 16
 
-    const stop = () => {
-      if (stopped) return
+    const syncEdges = () => {
+      const max = Math.max(0, el.scrollWidth - el.clientWidth)
+      const nextLeft = el.scrollLeft > 16
+      const nextRight = max - el.scrollLeft > 16
+      if (nextLeft === showLeft && nextRight === showRight) return
+      showLeft = nextLeft
+      showRight = nextRight
+      setEdges({ left: nextLeft, right: nextRight })
+    }
+
+    const stopPan = () => {
       stopped = true
       cancelAnimationFrame(frame)
-      setHint(false)
+    }
+    stopPanRef.current = stopPan
+
+    const onUser = () => {
+      stopPan()
+      setShowText(false)
     }
 
-    const onScroll = () => {
-      if (Math.abs(el.scrollLeft - expected) > 3) stop()
-    }
-
-    el.addEventListener("pointerdown", stop)
-    el.addEventListener("wheel", stop, { passive: true })
-    el.addEventListener("touchstart", stop, { passive: true })
-    el.addEventListener("keydown", stop)
-    el.addEventListener("scroll", onScroll, { passive: true })
+    // Scroll events also fire for the auto-pan. They only update the arrows.
+    el.addEventListener("scroll", syncEdges, { passive: true })
+    el.addEventListener("pointerdown", onUser)
+    el.addEventListener("touchstart", onUser, { passive: true })
+    el.addEventListener("wheel", onUser, { passive: true })
+    syncEdges()
 
     let viewObserver: IntersectionObserver | undefined
     if (!reduce) {
@@ -87,20 +113,17 @@ function MapScroller() {
         let next = 0
         if (elapsed < outward) {
           const p = elapsed / outward
-          const eased = 0.5 - 0.5 * Math.cos(Math.PI * p)
-          next = eased * max
+          next = (0.5 - 0.5 * Math.cos(Math.PI * p)) * max
         } else if (elapsed < outward + pause) {
           next = max
         } else if (elapsed < outward + pause + back) {
           const p = (elapsed - outward - pause) / back
-          const eased = 0.5 - 0.5 * Math.cos(Math.PI * p)
-          next = max * (1 - eased)
+          next = max * (1 - (0.5 - 0.5 * Math.cos(Math.PI * p)))
         } else {
-          expected = 0
           el.scrollLeft = 0
+          syncEdges()
           return
         }
-        expected = next
         el.scrollLeft = next
         frame = requestAnimationFrame(tick)
       }
@@ -112,7 +135,7 @@ function MapScroller() {
             viewObserver?.disconnect()
           }
         },
-        { threshold: 0.45 },
+        { threshold: 0.35 },
       )
       viewObserver.observe(el)
     }
@@ -121,20 +144,31 @@ function MapScroller() {
       stopped = true
       cancelAnimationFrame(frame)
       viewObserver?.disconnect()
-      el.removeEventListener("pointerdown", stop)
-      el.removeEventListener("wheel", stop)
-      el.removeEventListener("touchstart", stop)
-      el.removeEventListener("keydown", stop)
-      el.removeEventListener("scroll", onScroll)
+      el.removeEventListener("scroll", syncEdges)
+      el.removeEventListener("pointerdown", onUser)
+      el.removeEventListener("touchstart", onUser)
+      el.removeEventListener("wheel", onUser)
     }
   }, [canScroll])
+
+  const scrollByDirection = (direction: 1 | -1) => {
+    const el = scrollerRef.current
+    if (!el) return
+    stopPanRef.current()
+    setShowText(false)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    el.scrollBy({
+      left: direction * Math.max(160, el.clientWidth * 0.72),
+      behavior: reduce ? "auto" : "smooth",
+    })
+  }
 
   return (
     <div className="mt-8 sm:mt-10">
       <div className="relative">
         <div
           ref={scrollerRef}
-          className="overflow-x-auto overscroll-x-contain min-[1120px]:overflow-visible"
+          className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] min-[1120px]:overflow-visible"
           tabIndex={canScroll ? 0 : undefined}
           aria-label={canScroll ? "Career map. Swipe sideways to see more of the world." : undefined}
         >
@@ -142,19 +176,40 @@ function MapScroller() {
             <WorldMap />
           </div>
         </div>
-        {canScroll && (
+        {canScroll && edges.left && (
           <>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-[#081422] to-transparent min-[1120px]:hidden" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#081422] to-transparent min-[1120px]:hidden" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#081422] via-[#081422]/75 to-transparent min-[1120px]:hidden" />
+            <button
+              type="button"
+              aria-label="Scroll map left"
+              onClick={() => scrollByDirection(-1)}
+              className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F5C518] bg-[#061018]/90 text-[#F5C518] shadow-[0_0_16px_rgba(0,0,0,0.45)] min-[1120px]:hidden"
+            >
+              <span className="obr-swipe-hint-left inline-flex">
+                <Chevron direction="left" />
+              </span>
+            </button>
+          </>
+        )}
+        {canScroll && edges.right && (
+          <>
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#081422] via-[#081422]/80 to-transparent min-[1120px]:hidden" />
+            <button
+              type="button"
+              aria-label="Scroll map right"
+              onClick={() => scrollByDirection(1)}
+              className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F5C518] bg-[#061018]/90 text-[#F5C518] shadow-[0_0_16px_rgba(0,0,0,0.45)] min-[1120px]:hidden"
+            >
+              <span className="obr-swipe-hint inline-flex">
+                <Chevron direction="right" />
+              </span>
+            </button>
           </>
         )}
       </div>
-      {canScroll && hint && (
-        <p className="mt-2 flex items-center justify-end gap-1.5 px-4 text-[11px] font-medium tracking-wide text-[#F5C518] min-[1120px]:hidden">
-          <span>Swipe to explore</span>
-          <span className="obr-swipe-hint inline-block" aria-hidden="true">
-            →
-          </span>
+      {canScroll && showText && (
+        <p className="mt-3 text-center text-sm font-semibold tracking-wide text-[#F5C518] min-[1120px]:hidden">
+          Swipe to explore <span className="obr-swipe-hint inline-block">→</span>
         </p>
       )}
     </div>

@@ -203,16 +203,19 @@ export function WorldMap() {
             opacity: 1 !important;
             transition: none !important;
           }
-          .obr-swipe-hint { animation: none !important; }
+          .obr-swipe-hint, .obr-swipe-hint-left { animation: none !important; }
         }
         @media (prefers-reduced-motion: no-preference) {
-          .obr-swipe-hint {
-            animation: obr-swipe-nudge 1.8s ease-in-out infinite;
-          }
+          .obr-swipe-hint { animation: obr-swipe-nudge 1.6s ease-in-out infinite; }
+          .obr-swipe-hint-left { animation: obr-swipe-nudge-left 1.6s ease-in-out infinite; }
         }
         @keyframes obr-swipe-nudge {
           0%, 100% { transform: translateX(0); }
-          50% { transform: translateX(5px); }
+          50% { transform: translateX(4px); }
+        }
+        @keyframes obr-swipe-nudge-left {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(-4px); }
         }
       `}</style>
       <svg
