@@ -397,7 +397,8 @@ export function GlobalExperience() {
           Global Business. Local Rules.
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm font-light leading-relaxed text-slate-300 sm:mt-4 sm:text-base lg:text-lg">
-          Win more deals. Build stronger teams. Master cultural differences in the age of AI.
+          Win more deals. Build stronger teams. <br className="sm:hidden" />
+          Master cultural differences in the age of AI.
         </p>
       </div>
 

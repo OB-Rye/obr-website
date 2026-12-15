@@ -155,6 +155,13 @@ function CityLabel({
         ...motionProps.style,
       }}
     >
+      {name === "Silicon Valley" && (
+        <img
+          src="/logos/cisco.png"
+          alt="Cisco"
+          className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 h-auto w-[5.2cqw] -translate-x-1/2"
+        />
+      )}
       {name}
     </span>
   )
@@ -186,7 +193,7 @@ export function WorldMap() {
     <div
       ref={ref}
       className={`relative w-full ${inView ? "obr-map-inview" : ""}`}
-      style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
+      style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}`, containerType: "inline-size" }}
       role="img"
       aria-label="World map of Ole Bent Rye's career locations. A Cisco logo sits above Silicon Valley. Labeled places: Hilo, Silicon Valley, Los Angeles, New York, Buenos Aires, Oslo, Stockholm, Paris, Johannesburg, Dubai, New Delhi, Bengaluru, Bangkok, Hanoi, Singapore, Beijing, Tokyo, and Sydney. Smaller dots mark other business locations."
     >
@@ -336,18 +343,6 @@ export function WorldMap() {
           primary={city.primary}
         />
       ))}
-
-      <span
-        className="obr-map-marker pointer-events-none absolute w-[6.1%] rounded-md bg-white px-1 py-0.5 shadow-[0_1px_4px_rgba(8,20,34,0.28)]"
-        style={{
-          left: "14.9%",
-          top: "24.6%",
-          transform: "translate(calc(-100% - 0.7rem), calc(-100% - 0.75rem))",
-          transitionDelay: `${delayByLon.get(-122.08) ?? 0}ms`,
-        }}
-      >
-        <img src="/logos/cisco.png" alt="Cisco" className="h-auto w-full" />
-      </span>
 
       <p className="obr-map-marker pointer-events-none absolute bottom-[4.5%] left-[46%] hidden -translate-x-1/2 text-[13px] font-medium tracking-[0.18em] text-[#F6E7B0] min-[1120px]:block">
         Where I lived and worked
