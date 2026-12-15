@@ -167,16 +167,16 @@ export default function HomePage() {
               {/* CHANGE: Increased mobile top margin from mt-4 to mt-6 to move title slightly down */}
               {/* CHANGE: Updated hero title text to match user's exact request */}
               <h1 className="text-3xl sm:text-3xl lg:text-6xl font-black mb-2 sm:mb-8 font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0">
-                Cultural Intelligence
-                <br className="hidden lg:block" /> for Global Leaders
+                Master Culture.
+                <br />
+                Win Globally.
               </h1>
 
               {/* CHANGE: Reduced subtitle size on mobile */}
               {/* CHANGE: Increased mobile font size from text-lg to text-xl for "Unlock the blind spot" text */}
               {/* CHANGE: Restructured hero subtitle to display on 2 lines on mobile */}
               <p className="text-2xl sm:text-xl lg:text-3xl text-white mb-6 sm:mb-12 leading-tight sm:leading-relaxed max-w-4xl mx-auto font-light tracking-wide drop-shadow-lg mt-8 sm:mt-0">
-                Lessons from 18 years at Cisco during its rise to the world&apos;s most valuable company, and from 11
-                years working in Europe and 10 in Asia.
+                18 years at Cisco. Decades of leadership across Europe, America and Asia.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
