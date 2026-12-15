@@ -27,7 +27,7 @@ const paths = [
     title: "Consulting",
     image: "/paths/path-consulting.jpg",
     alt: "Ole Bent Rye standing beside a screen, presenting to a full room.",
-    position: "center 30%",
+    position: "center 15%",
     description:
       "Deep partnership to solve cross-border challenges, align teams, and unlock global opportunities.",
   },
@@ -86,7 +86,7 @@ export function CulturalPaths() {
       <div aria-hidden="true" className="h-20 bg-gradient-to-b from-[#081422] to-[#f7f4ef] sm:h-28" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="mx-auto max-w-4xl text-center text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+        <h2 className="mx-auto max-w-4xl text-center text-[calc(2.25rem*0.88)] font-black leading-[1.08] tracking-tight sm:text-[calc(3rem*0.88)] lg:text-[calc(3.75rem*0.88)]">
           <Reveal as="span" className="block text-[#081422]">
             <span className="lg:whitespace-nowrap">Cultural barriers kill</span>{" "}
             <br className="hidden lg:inline" />
@@ -100,7 +100,7 @@ export function CulturalPaths() {
         <div className="mx-auto mt-16 max-w-3xl text-center sm:mt-20">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-700 sm:text-sm">
-              OBR&apos;s Three Proven Paths
+              How I can help
             </p>
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#081422] sm:text-3xl lg:text-4xl">
               Turn Culture into Your Competitive Edge
@@ -141,8 +141,7 @@ export function CulturalPaths() {
         <div className="mx-auto mt-16 max-w-3xl text-center sm:mt-20">
           <Reveal>
             <p className="text-2xl font-bold leading-snug tracking-tight text-[#081422] sm:text-3xl lg:text-4xl">
-              Inspiration, transformation, or hands-on solutions. Your direct path to{" "}
-              <span className="text-cyan-700">global success.</span>
+              Ready to strengthen your <span className="text-cyan-700">global business?</span>
             </p>
             <div className="mt-8">
               <a href="/contact">

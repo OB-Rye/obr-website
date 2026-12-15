@@ -201,12 +201,9 @@ export default function HomePage() {
         {/* Reduced horizontal padding from px-6 to px-3 sm:px-4 lg:px-6 */}
         <div className="container mx-auto px-3 sm:px-4 lg:px-6 relative">
           <div className="text-center max-w-4xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-3 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-full px-6 py-3 mb-8 border border-emerald-200/30">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-              <span className="text-emerald-700 font-semibold text-base tracking-wide uppercase">
-                Silicon Valley Proven Leadership
-              </span>
-            </div>
+            <p className="mb-8 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-700 sm:text-sm">
+              Silicon Valley Proven Leadership
+            </p>
 
             {/* Reduced heading size on mobile from text-5xl to text-3xl */}
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 mb-0 sm:mb-8 leading-tight">
