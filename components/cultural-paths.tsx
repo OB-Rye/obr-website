@@ -7,24 +7,27 @@ const paths = [
   {
     number: "01",
     title: "Seminars",
-    image: "/professional-seminar-presentation-with-speaker-and.jpg",
-    alt: "Seminar illustration",
+    image: "/paths/path-seminars.jpg",
+    alt: "Ole Bent Rye speaking into a microphone at a seminar, with an audience seated behind him.",
+    position: "center 30%",
     description:
       "High-energy, practical sessions that give leaders and teams the tools to navigate culture with confidence.",
   },
   {
     number: "02",
     title: "Coaching",
-    image: "/one-on-one-coaching-session-with-mentor-and-mentee.jpg",
-    alt: "Coaching illustration",
+    image: "/paths/path-coaching.jpg",
+    alt: "Ole Bent Rye seated at a desk, smiling and holding a cup.",
+    position: "center 25%",
     description:
       "Tailored one-to-one or small-group guidance to sharpen your cultural intelligence and leadership edge.",
   },
   {
     number: "03",
     title: "Consulting",
-    image: "/business-consulting-meeting-with-charts-and-strate.jpg",
-    alt: "Consulting illustration",
+    image: "/paths/path-consulting.jpg",
+    alt: "Ole Bent Rye presenting to a full room, standing in front of a screen.",
+    position: "center 35%",
     description:
       "Deep partnership to solve cross-border challenges, align teams, and unlock global opportunities.",
   },
@@ -106,14 +109,22 @@ export function CulturalPaths() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 lg:grid-cols-3 lg:gap-7">
           {paths.map((path, index) => (
             <Reveal key={path.title} delay={index * 140}>
-              <article className="group relative rounded-3xl shadow-[0_16px_40px_rgba(8,20,34,0.12)] transition duration-500 lg:hover:-translate-y-2 lg:hover:shadow-[0_22px_50px_rgba(8,20,34,0.18),0_0_0_1px_#F5C518,0_0_28px_rgba(245,197,24,0.45)]">
+              <article className="group relative rounded-3xl shadow-[0_16px_40px_rgba(8,20,34,0.12)] transition duration-500 motion-reduce:transition-none motion-reduce:lg:hover:translate-y-0 lg:hover:-translate-y-2 lg:hover:shadow-[0_22px_50px_rgba(8,20,34,0.18),0_0_0_1px_#F5C518,0_0_28px_rgba(245,197,24,0.45)]">
                 <div className="relative h-[26rem] overflow-hidden rounded-3xl sm:h-[28rem]">
                   <img
                     src={path.image}
                     alt={path.alt}
-                    className="absolute inset-0 h-full w-full object-cover transition duration-700 lg:group-hover:scale-105"
+                    style={{ objectPosition: path.position }}
+                    className="absolute inset-0 h-full w-full object-cover [filter:contrast(1.08)_saturate(1.12)_sepia(0.08)] transition duration-700 motion-reduce:transition-none motion-reduce:lg:group-hover:scale-100 lg:group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#081422] via-[#081422]/78 to-[#081422]/30" />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(to_top,#081422_0%,rgba(8,20,34,0.9)_18%,rgba(8,20,34,0.28)_46%,transparent_68%)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 shadow-[inset_0_0_54px_rgba(8,20,34,0.28)]"
+                  />
                   <div className="relative flex h-full flex-col justify-end p-7 text-left text-white sm:p-8">
                     <p className="text-4xl font-semibold tracking-tight text-[#F5C518]">{path.number}</p>
                     <h4 className="mt-2 text-3xl font-bold">{path.title}</h4>
