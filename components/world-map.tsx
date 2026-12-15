@@ -275,36 +275,31 @@ export function WorldMap() {
             style={{ left: `${point.x}%`, top: `${point.y}%` }}
             aria-hidden="true"
           >
-            <span
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[3px] ${motionProps.className} ${
-                city.primary
-                  ? "h-8 w-8 bg-[#F5C518]/40 sm:h-11 sm:w-11"
-                  : "h-6 w-6 bg-[#F5C518]/25 sm:h-9 sm:w-9"
-              }`}
-              style={motionProps.style}
-            />
-            {city.primary && (
+            {city.primary ? (
+              <>
+                <span
+                  className={`absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518]/40 blur-[3px] sm:h-11 sm:w-11 ${motionProps.className}`}
+                  style={motionProps.style}
+                />
+                <span
+                  className={`obr-primary-ring absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518]/75 sm:h-7 sm:w-7 ${motionProps.className}`}
+                  style={motionProps.style}
+                />
+                <span
+                  className={`absolute left-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518] sm:h-6 sm:w-6 ${motionProps.className}`}
+                  style={motionProps.style}
+                />
+                <span
+                  className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] shadow-[0_0_12px_3px_rgba(245,197,24,0.95)] sm:h-2.5 sm:w-2.5 ${motionProps.className}`}
+                  style={motionProps.style}
+                />
+              </>
+            ) : (
               <span
-                className={`obr-primary-ring absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518]/75 sm:h-7 sm:w-7 ${motionProps.className}`}
+                className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] sm:h-2.5 sm:w-2.5 ${motionProps.className}`}
                 style={motionProps.style}
               />
             )}
-            <span
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border ${motionProps.className} ${
-                city.primary
-                  ? "h-[18px] w-[18px] border-[#F5C518] sm:h-6 sm:w-6"
-                  : "h-3.5 w-3.5 border-[#F5C518]/80 sm:h-[18px] sm:w-[18px]"
-              }`}
-              style={motionProps.style}
-            />
-            <span
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] ${motionProps.className} ${
-                city.primary
-                  ? "h-2 w-2 shadow-[0_0_12px_3px_rgba(245,197,24,0.95)] sm:h-2.5 sm:w-2.5"
-                  : "h-1.5 w-1.5 shadow-[0_0_10px_2px_rgba(245,197,24,0.85)] sm:h-2 sm:w-2"
-              }`}
-              style={motionProps.style}
-            />
           </span>
         )
       })}
