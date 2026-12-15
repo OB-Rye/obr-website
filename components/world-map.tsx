@@ -182,8 +182,8 @@ export function WorldMap() {
           }
         }
         @keyframes obr-halo-pulse {
-          0%, 100% { transform: translate(-50%, -50%) scale(1); }
-          50% { transform: translate(-50%, -50%) scale(1.28); }
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.12); }
         }
         @media (prefers-reduced-motion: reduce) {
           .obr-map-marker {
@@ -281,14 +281,12 @@ export function WorldMap() {
                   className={`absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518]/40 blur-[3px] sm:h-11 sm:w-11 ${motionProps.className}`}
                   style={motionProps.style}
                 />
-                <span
-                  className={`obr-primary-ring absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518]/75 sm:h-7 sm:w-7 ${motionProps.className}`}
-                  style={motionProps.style}
-                />
-                <span
-                  className={`absolute left-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518] sm:h-6 sm:w-6 ${motionProps.className}`}
-                  style={motionProps.style}
-                />
+                <span className="absolute left-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 sm:h-6 sm:w-6">
+                  <span
+                    className={`obr-primary-ring block h-full w-full rounded-full border border-[#F5C518] ${motionProps.className}`}
+                    style={motionProps.style}
+                  />
+                </span>
                 <span
                   className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] shadow-[0_0_12px_3px_rgba(245,197,24,0.95)] sm:h-2.5 sm:w-2.5 ${motionProps.className}`}
                   style={motionProps.style}

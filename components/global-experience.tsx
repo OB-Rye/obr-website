@@ -178,13 +178,13 @@ export function GlobalExperience() {
 
       <MapScroller />
 
-      <dl className="mx-auto mt-8 grid max-w-5xl grid-cols-2 items-end gap-x-4 gap-y-9 px-4 sm:mt-11 sm:px-6 md:grid-cols-3 md:gap-8">
+      <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 items-end gap-x-6 gap-y-10 px-4 sm:mt-14 sm:px-6 md:grid-cols-3 md:gap-8">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className={`flex flex-col text-center ${stat.wide ? "col-span-2 md:col-span-1" : ""}`}
+            className={`flex flex-col items-center text-center ${stat.wide ? "col-span-2 md:col-span-1" : ""}`}
           >
-            <dt className="order-2 mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:text-xs">
+            <dt className="order-2 mt-3 text-[13px] font-semibold uppercase leading-tight tracking-[0.08em] text-[#F6E7B0] sm:mt-4 sm:text-sm sm:tracking-[0.12em]">
               {stat.label}
             </dt>
             <dd className="order-1 text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{stat.value}</dd>
