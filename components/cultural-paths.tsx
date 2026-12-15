@@ -17,8 +17,8 @@ const paths = [
     number: "02",
     title: "Coaching",
     image: "/paths/path-coaching.jpg",
-    alt: "Ole Bent Rye seated at a desk, smiling and holding a cup.",
-    position: "center 25%",
+    alt: "Ole Bent Rye talking with a woman at a desk, holding a cup.",
+    position: "40% 25%",
     description:
       "Tailored one-to-one or small-group guidance to sharpen your cultural intelligence and leadership edge.",
   },
