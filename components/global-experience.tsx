@@ -42,8 +42,10 @@ export function GlobalExperience() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mt-10">
-        <WorldMap />
+      <div className="mt-8 overflow-x-auto overscroll-x-contain sm:mt-10 min-[1120px]:overflow-visible">
+        <div className="w-[1120px] min-[1120px]:w-full">
+          <WorldMap />
+        </div>
       </div>
 
       <dl className="mx-auto mt-8 grid max-w-5xl grid-cols-2 items-end gap-x-4 gap-y-9 px-4 sm:mt-11 sm:px-6 md:grid-cols-3 md:gap-8">

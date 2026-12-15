@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import {
   MAP_HEIGHT,
   MAP_LAT_MAX,
@@ -23,8 +23,7 @@ type KeyCity = {
   name: string
   lat: number
   lon: number
-  mobile: Placement
-  desktop: Placement
+  label: Placement
 }
 
 type Place = {
@@ -42,42 +41,23 @@ export function projectPercent(lon: number, lat: number) {
 }
 
 const keyCities: KeyCity[] = [
-  {
-    name: "Silicon Valley",
-    lat: 37.39,
-    lon: -122.08,
-    // Two short lines sit in the Pacific, just west of the dot.
-    mobile: { x: 14.4, y: 34, anchor: "end" },
-    desktop: { x: 14.7, y: 24.2, anchor: "end" },
-  },
-  {
-    name: "Los Angeles",
-    lat: 34.05,
-    lon: -118.24,
-    mobile: { x: 17.2, y: 62, anchor: "middle" },
-    desktop: { x: 15.5, y: 37.2, anchor: "end" },
-  },
-  {
-    name: "Oslo",
-    lat: 59.91,
-    lon: 10.75,
-    mobile: { x: 43, y: 34, anchor: "end" },
-    desktop: { x: 51.5, y: 9.4, anchor: "end" },
-  },
-  {
-    name: "Stockholm",
-    lat: 59.33,
-    lon: 18.07,
-    mobile: { x: 63, y: 34, anchor: "start" },
-    desktop: { x: 56.5, y: 9.9, anchor: "start" },
-  },
-  {
-    name: "Singapore",
-    lat: 1.35,
-    lon: 103.82,
-    mobile: { x: 80.5, y: 78, anchor: "start" },
-    desktop: { x: 80.7, y: 66.5, anchor: "start" },
-  },
+  { name: "Silicon Valley", lat: 37.39, lon: -122.08, label: { x: 14.9, y: 24.6, anchor: "end" } },
+  { name: "Los Angeles", lat: 34.05, lon: -118.24, label: { x: 15.9, y: 35.2, anchor: "end" } },
+  { name: "New York", lat: 40.71, lon: -74.01, label: { x: 30.7, y: 22.8, anchor: "start" } },
+  { name: "Buenos Aires", lat: -34.6, lon: -58.38, label: { x: 35.3, y: 85.6, anchor: "start" } },
+  { name: "Oslo", lat: 59.91, lon: 10.75, label: { x: 51.5, y: 8.0, anchor: "end" } },
+  { name: "Stockholm", lat: 59.33, lon: 18.07, label: { x: 56.4, y: 8.2, anchor: "start" } },
+  { name: "Paris", lat: 48.86, lon: 2.35, label: { x: 49.0, y: 21.6, anchor: "end" } },
+  { name: "Johannesburg", lat: -26.2, lon: 28.05, label: { x: 56.3, y: 77.8, anchor: "end" } },
+  { name: "Dubai", lat: 25.2, lon: 55.27, label: { x: 66.7, y: 42.6, anchor: "start" } },
+  { name: "New Delhi", lat: 28.61, lon: 77.21, label: { x: 70.0, y: 31.6, anchor: "end" } },
+  { name: "Bengaluru", lat: 12.97, lon: 77.59, label: { x: 70.0, y: 54.8, anchor: "end" } },
+  { name: "Hanoi", lat: 21.03, lon: 105.85, label: { x: 77.9, y: 39.2, anchor: "end" } },
+  { name: "Bangkok", lat: 13.76, lon: 100.5, label: { x: 79.4, y: 52.4, anchor: "start" } },
+  { name: "Singapore", lat: 1.35, lon: 103.82, label: { x: 80.4, y: 63.6, anchor: "start" } },
+  { name: "Beijing", lat: 39.9, lon: 116.41, label: { x: 80.7, y: 23.6, anchor: "end" } },
+  { name: "Tokyo", lat: 35.68, lon: 139.65, label: { x: 90.2, y: 28.4, anchor: "start" } },
+  { name: "Sydney", lat: -33.87, lon: 151.21, label: { x: 90.5, y: 84.2, anchor: "end" } },
 ]
 
 const otherLocations: Place[] = [
@@ -85,31 +65,19 @@ const otherLocations: Place[] = [
   { name: "Denver", lat: 39.74, lon: -104.99 },
   { name: "Chicago", lat: 41.88, lon: -87.63 },
   { name: "Toronto", lat: 43.65, lon: -79.38 },
-  { name: "New York", lat: 40.71, lon: -74.01 },
   { name: "Houston", lat: 29.76, lon: -95.37 },
   { name: "Rio de Janeiro", lat: -22.91, lon: -43.17 },
-  { name: "Buenos Aires", lat: -34.6, lon: -58.38 },
   { name: "London", lat: 51.51, lon: -0.13 },
   { name: "Amsterdam", lat: 52.37, lon: 4.9 },
-  { name: "Paris", lat: 48.86, lon: 2.35 },
   { name: "Munich", lat: 48.14, lon: 11.58 },
-  { name: "Dubai", lat: 25.2, lon: 55.27 },
   { name: "Riyadh", lat: 24.71, lon: 46.68 },
   { name: "Lagos", lat: 6.52, lon: 3.38 },
   { name: "Nairobi", lat: -1.29, lon: 36.82 },
-  { name: "Johannesburg", lat: -26.2, lon: 28.05 },
   { name: "Cape Town", lat: -33.92, lon: 18.42 },
-  { name: "New Delhi", lat: 28.61, lon: 77.21 },
   { name: "Mumbai", lat: 19.08, lon: 72.88 },
-  { name: "Bengaluru", lat: 12.97, lon: 77.59 },
-  { name: "Beijing", lat: 39.9, lon: 116.41 },
   { name: "Shanghai", lat: 31.23, lon: 121.47 },
-  { name: "Tokyo", lat: 35.68, lon: 139.65 },
   { name: "Taipei", lat: 25.03, lon: 121.57 },
   { name: "Hong Kong", lat: 22.32, lon: 114.17 },
-  { name: "Hanoi", lat: 21.03, lon: 105.85 },
-  { name: "Bangkok", lat: 13.76, lon: 100.5 },
-  { name: "Sydney", lat: -33.87, lon: 151.21 },
 ]
 
 const delayByLon = new Map(
@@ -120,8 +88,8 @@ const delayByLon = new Map(
 )
 
 const anchorClass: Record<Anchor, string> = {
-  start: "text-left pl-1.5",
-  end: "text-right pr-1.5",
+  start: "text-left",
+  end: "text-right",
   middle: "text-center",
 }
 
@@ -138,32 +106,12 @@ function markerMotion(delay: number): { className: string; style: CSSProperties 
   }
 }
 
-function CityLabel({
-  name,
-  placement,
-  className,
-  delay,
-}: {
-  name: string
-  placement: Placement
-  className: string
-  delay: number
-}) {
+function CityLabel({ name, placement, delay }: { name: string; placement: Placement; delay: number }) {
   const motionProps = markerMotion(delay)
-  const label: ReactNode =
-    name === "Silicon Valley" && className.includes("md:hidden") ? (
-      <>
-        Silicon
-        <br />
-        Valley
-      </>
-    ) : (
-      name
-    )
 
   return (
     <span
-      className={`pointer-events-none absolute whitespace-nowrap text-[11px] font-semibold leading-tight tracking-wide text-[#F5C518] drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] sm:text-xs md:text-[13px] ${anchorClass[placement.anchor]} ${className} ${motionProps.className}`}
+      className={`pointer-events-none absolute whitespace-nowrap rounded-sm bg-[#061018]/85 px-1 py-px text-xs font-semibold leading-none tracking-wide text-[#F5C518] shadow-[0_0_0_1px_rgba(6,16,24,0.8),0_1px_2px_rgba(0,0,0,0.9)] min-[1120px]:text-[13px] ${anchorClass[placement.anchor]} ${motionProps.className}`}
       style={{
         left: `${placement.x}%`,
         top: `${placement.y}%`,
@@ -171,7 +119,7 @@ function CityLabel({
         ...motionProps.style,
       }}
     >
-      {label}
+      {name}
     </span>
   )
 }
@@ -192,7 +140,7 @@ export function WorldMap() {
           observer.disconnect()
         }
       },
-      { threshold: 0.22 },
+      { threshold: 0.18 },
     )
     observer.observe(node)
     return () => observer.disconnect()
@@ -204,7 +152,7 @@ export function WorldMap() {
       className={`relative w-full ${inView ? "obr-map-inview" : ""}`}
       style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
       role="img"
-      aria-label="World map of Ole Bent Rye's career. Highlighted places: Silicon Valley, Los Angeles, Oslo, Stockholm, and Singapore. Smaller dots mark other business locations."
+      aria-label="World map of Ole Bent Rye's career locations. Labeled places: Silicon Valley, Los Angeles, New York, Buenos Aires, Oslo, Stockholm, Paris, Johannesburg, Dubai, New Delhi, Bengaluru, Bangkok, Hanoi, Singapore, Beijing, Tokyo, and Sydney. Smaller dots mark other business locations."
     >
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
@@ -252,30 +200,19 @@ export function WorldMap() {
           const delay = delayByLon.get(city.lon) ?? 0
           const motionProps = markerMotion(delay)
           return (
-            <g key={city.name} className={motionProps.className} style={motionProps.style}>
-              <line
-                x1={point.x}
-                y1={point.y}
-                x2={city.mobile.x}
-                y2={city.mobile.y}
-                className="md:hidden"
-                stroke="#F5C518"
-                strokeOpacity="0.8"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-              <line
-                x1={point.x}
-                y1={point.y}
-                x2={city.desktop.x}
-                y2={city.desktop.y}
-                className="hidden md:block"
-                stroke="#F5C518"
-                strokeOpacity="0.8"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-            </g>
+            <line
+              key={city.name}
+              x1={point.x}
+              y1={point.y}
+              x2={city.label.x}
+              y2={city.label.y}
+              className={motionProps.className}
+              style={motionProps.style}
+              stroke="#F5C518"
+              strokeOpacity="0.85"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
           )
         })}
       </svg>
@@ -321,25 +258,9 @@ export function WorldMap() {
         )
       })}
 
-      {keyCities.map((city) => {
-        const delay = delayByLon.get(city.lon) ?? 0
-        return (
-          <Fragment key={city.name}>
-            <CityLabel
-              name={city.name}
-              placement={city.mobile}
-              className="md:hidden"
-              delay={delay}
-            />
-            <CityLabel
-              name={city.name}
-              placement={city.desktop}
-              className="hidden md:inline"
-              delay={delay}
-            />
-          </Fragment>
-        )
-      })}
+      {keyCities.map((city) => (
+        <CityLabel key={city.name} name={city.name} placement={city.label} delay={delayByLon.get(city.lon) ?? 0} />
+      ))}
     </div>
   )
 }
