@@ -66,7 +66,7 @@ function MapScroller() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     // Mostly constant speed. The first and last 8% ease in and out so the
     // middle of the trip does not rush.
-    const outward = 22000
+    const outward = 16000
     const hold = 800
     const back = 12000
     const startDelay = 2000
