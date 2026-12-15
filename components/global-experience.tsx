@@ -61,16 +61,35 @@ function MapScroller() {
 
   useEffect(() => {
     const el = scrollerRef.current
-    if (!el || !canScroll) return
+    if (!el) return
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Eastbound leg is the one the reader should notice. A short hold, then return.
+    const outward = 10000
+    const hold = 800
+    const back = 10000
+    const visibleStart = 0.45
+    const visiblePause = 0.28
+
     let frame = 0
+    let dead = false
     let stopped = false
+    let completed = false
+    let running = false
+    let elapsed = 0
+    let last = 0
+    // The phone hero is only 60vh, so the map is already ~45% visible at the
+    // top of the page. Wait until the page actually scrolls before panning,
+    // otherwise the trip finishes while the reader is still on the hero.
+    let armed = window.scrollY > 80
+    const initialScrollY = window.scrollY
     let showLeft = el.scrollLeft > 16
     let showRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 16
 
+    const maxScroll = () => Math.max(0, el.scrollWidth - el.clientWidth)
+
     const syncEdges = () => {
-      const max = Math.max(0, el.scrollWidth - el.clientWidth)
+      const max = maxScroll()
       const nextLeft = el.scrollLeft > 16
       const nextRight = max - el.scrollLeft > 16
       if (nextLeft === showLeft && nextRight === showRight) return
@@ -79,77 +98,181 @@ function MapScroller() {
       setEdges({ left: nextLeft, right: nextRight })
     }
 
+    const visibleRatio = () => {
+      const rect = el.getBoundingClientRect()
+      if (rect.height < 40) return 0
+      const vv = window.visualViewport
+      const viewTop = vv ? vv.offsetTop : 0
+      const viewHeight = vv ? vv.height : window.innerHeight
+      const visible = Math.min(rect.bottom, viewTop + viewHeight) - Math.max(rect.top, viewTop)
+      return Math.max(0, visible) / rect.height
+    }
+
+    const releaseScroll = () => {
+      el.style.touchAction = ""
+      el.style.scrollSnapType = ""
+    }
+
     const stopPan = () => {
+      if (dead || stopped || completed) return
       stopped = true
+      running = false
       cancelAnimationFrame(frame)
+      releaseScroll()
+      el.dataset.mapPan = "cancelled"
+      setShowText(false)
     }
     stopPanRef.current = stopPan
 
-    const onUser = () => {
-      stopPan()
-      setShowText(false)
+    const tick = (now: number) => {
+      if (dead || stopped || completed || !running) return
+      if (last === 0) {
+        last = now
+        frame = requestAnimationFrame(tick)
+        return
+      }
+      elapsed += Math.min(48, now - last)
+      last = now
+      const max = maxScroll()
+      if (max < 8) {
+        frame = requestAnimationFrame(tick)
+        return
+      }
+      const total = outward + hold + back
+      let next = 0
+      if (elapsed < outward) {
+        const p = elapsed / outward
+        next = Math.sin((p * Math.PI) / 2) * max
+      } else if (elapsed < outward + hold) {
+        next = max
+      } else if (elapsed < total) {
+        const p = (elapsed - outward - hold) / back
+        next = max * (1 - Math.sin((p * Math.PI) / 2))
+      } else {
+        el.scrollLeft = 0
+        completed = true
+        running = false
+        releaseScroll()
+        el.dataset.mapPan = "done"
+        syncEdges()
+        return
+      }
+      el.scrollLeft = next
+      syncEdges()
+      frame = requestAnimationFrame(tick)
     }
 
-    // Scroll events also fire for the auto-pan. They only update the arrows.
+    const startOrResume = () => {
+      if (reduce || dead || stopped || completed || running || !armed) return
+      if (maxScroll() < 8) return
+      running = true
+      last = 0
+      if (elapsed === 0) el.scrollLeft = 0
+      // pan-y keeps vertical page scrolling native and leaves horizontal
+      // position to scrollLeft, which iOS otherwise drops mid-gesture.
+      el.style.touchAction = "pan-y"
+      el.style.scrollSnapType = "none"
+      el.dataset.mapPan = "running"
+      frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      if (!running) return
+      running = false
+      last = 0
+      cancelAnimationFrame(frame)
+      if (!stopped && !completed) el.dataset.mapPan = "paused"
+    }
+
+    const updateVisibility = () => {
+      if (dead || stopped || completed) return
+      const ratio = visibleRatio()
+      if (running && ratio < visiblePause) pause()
+      else if (!running && ratio >= visibleStart) startOrResume()
+    }
+
+    const onPageScroll = () => {
+      if (Math.abs(window.scrollY - initialScrollY) > 24) armed = true
+      updateVisibility()
+    }
+
+    // Vertical drags scroll the page and must not cancel the pan.
+    // A horizontal drag, a mouse press, or a sideways wheel does.
+    let tracking = false
+    let touchX = 0
+    let touchY = 0
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (!touch) return
+      tracking = true
+      touchX = touch.clientX
+      touchY = touch.clientY
+    }
+    const onTouchMove = (event: TouchEvent) => {
+      if (!tracking) return
+      const touch = event.touches[0]
+      if (!touch) return
+      const dx = touch.clientX - touchX
+      const dy = touch.clientY - touchY
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return
+      tracking = false
+      if (Math.abs(dx) > Math.abs(dy)) stopPan()
+    }
+    const onTouchEnd = () => {
+      tracking = false
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" || event.pointerType === "pen") stopPan()
+    }
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > 8 && Math.abs(event.deltaX) > Math.abs(event.deltaY)) stopPan()
+    }
+
     el.addEventListener("scroll", syncEdges, { passive: true })
-    el.addEventListener("pointerdown", onUser)
-    el.addEventListener("touchstart", onUser, { passive: true })
-    el.addEventListener("wheel", onUser, { passive: true })
+    el.addEventListener("touchstart", onTouchStart, { passive: true })
+    el.addEventListener("touchmove", onTouchMove, { passive: true })
+    el.addEventListener("touchend", onTouchEnd, { passive: true })
+    el.addEventListener("touchcancel", onTouchEnd, { passive: true })
+    el.addEventListener("pointerdown", onPointerDown)
+    el.addEventListener("wheel", onWheel, { passive: true })
+    window.addEventListener("scroll", onPageScroll, { passive: true })
     syncEdges()
 
     let viewObserver: IntersectionObserver | undefined
     if (!reduce) {
-      const maxScroll = () => Math.max(0, el.scrollWidth - el.clientWidth)
-      const outward = 14000
-      const pause = 900
-      const back = 14000
-      let start = 0
-
-      const tick = (now: number) => {
-        if (stopped) return
-        if (!start) start = now
-        const elapsed = now - start
-        const max = maxScroll()
-        let next = 0
-        if (elapsed < outward) {
-          const p = elapsed / outward
-          next = (0.5 - 0.5 * Math.cos(Math.PI * p)) * max
-        } else if (elapsed < outward + pause) {
-          next = max
-        } else if (elapsed < outward + pause + back) {
-          const p = (elapsed - outward - pause) / back
-          next = max * (1 - (0.5 - 0.5 * Math.cos(Math.PI * p)))
-        } else {
-          el.scrollLeft = 0
-          syncEdges()
-          return
-        }
-        el.scrollLeft = next
-        frame = requestAnimationFrame(tick)
-      }
-
-      viewObserver = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !stopped) {
-            frame = requestAnimationFrame(tick)
-            viewObserver?.disconnect()
-          }
-        },
-        { threshold: 0.35 },
-      )
+      el.dataset.mapPan = "idle"
+      viewObserver = new IntersectionObserver(() => updateVisibility(), {
+        threshold: [0, 0.25, 0.4, 0.45, 0.5, 0.75, 1],
+      })
       viewObserver.observe(el)
+      window.addEventListener("resize", updateVisibility)
+      window.visualViewport?.addEventListener("resize", updateVisibility)
+      window.visualViewport?.addEventListener("scroll", updateVisibility)
+      requestAnimationFrame(() => updateVisibility())
+    } else {
+      el.dataset.mapPan = "reduced"
     }
 
     return () => {
-      stopped = true
+      dead = true
+      running = false
       cancelAnimationFrame(frame)
+      releaseScroll()
       viewObserver?.disconnect()
       el.removeEventListener("scroll", syncEdges)
-      el.removeEventListener("pointerdown", onUser)
-      el.removeEventListener("touchstart", onUser)
-      el.removeEventListener("wheel", onUser)
+      el.removeEventListener("touchstart", onTouchStart)
+      el.removeEventListener("touchmove", onTouchMove)
+      el.removeEventListener("touchend", onTouchEnd)
+      el.removeEventListener("touchcancel", onTouchEnd)
+      el.removeEventListener("pointerdown", onPointerDown)
+      el.removeEventListener("wheel", onWheel)
+      window.removeEventListener("scroll", onPageScroll)
+      window.removeEventListener("resize", updateVisibility)
+      window.visualViewport?.removeEventListener("resize", updateVisibility)
+      window.visualViewport?.removeEventListener("scroll", updateVisibility)
+      if (stopPanRef.current === stopPan) stopPanRef.current = () => {}
     }
-  }, [canScroll])
+  }, [])
 
   const scrollByDirection = (direction: 1 | -1) => {
     const el = scrollerRef.current
@@ -168,7 +291,7 @@ function MapScroller() {
       <div className="relative">
         <div
           ref={scrollerRef}
-          className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] min-[1120px]:overflow-visible"
+          className="overflow-x-auto overscroll-x-contain min-[1120px]:overflow-visible"
           tabIndex={canScroll ? 0 : undefined}
           aria-label={canScroll ? "Career map. Swipe sideways to see more of the world." : undefined}
         >
