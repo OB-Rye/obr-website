@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { GlobalExperience } from "@/components/global-experience"
 import { useState } from "react"
 
 export default function HomePage() {
@@ -195,6 +196,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <GlobalExperience />
 
       {/* Personal Cisco Experience Section */}
       {/* CHANGE: Reduced vertical padding on mobile */}
