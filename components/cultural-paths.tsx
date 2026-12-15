@@ -88,7 +88,9 @@ export function CulturalPaths() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="mx-auto max-w-4xl text-center text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
           <Reveal as="span" className="block text-[#081422]">
-            Cultural barriers kill deals and teams.
+            <span className="lg:whitespace-nowrap">Cultural barriers kill</span>{" "}
+            <br className="hidden lg:inline" />
+            deals and teams.
           </Reveal>
           <Reveal as="span" delay={280} className="mt-4 block text-cyan-700 sm:mt-5">
             Cultural intelligence builds trust and drives results.
