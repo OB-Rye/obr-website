@@ -8,8 +8,8 @@ const paths = [
     number: "01",
     title: "Seminars",
     image: "/paths/path-seminars.jpg",
-    alt: "Ole Bent Rye speaking into a microphone at a seminar, with an audience seated behind him.",
-    position: "center 30%",
+    alt: "Ole Bent Rye facing the camera and speaking into a microphone.",
+    position: "center 20%",
     description:
       "High-energy, practical sessions that give leaders and teams the tools to navigate culture with confidence.",
   },
@@ -26,8 +26,8 @@ const paths = [
     number: "03",
     title: "Consulting",
     image: "/paths/path-consulting.jpg",
-    alt: "Ole Bent Rye presenting to a full room, standing in front of a screen.",
-    position: "center 35%",
+    alt: "Ole Bent Rye standing beside a screen, presenting to a full room.",
+    position: "center 30%",
     description:
       "Deep partnership to solve cross-border challenges, align teams, and unlock global opportunities.",
   },
