@@ -9,7 +9,7 @@ const stats = [
     value: (
       <>
         <span className="block whitespace-nowrap">
-          <span className="text-[#F5C518]">7</span>{" "}
+          <span className="text-[#F5C518]">6</span>{" "}
           <span className="text-base font-medium text-slate-100 sm:text-lg lg:text-xl">countries</span>
         </span>
         <span className="mt-1.5 block whitespace-nowrap">
