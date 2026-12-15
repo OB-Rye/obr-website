@@ -156,7 +156,7 @@ export default function HomePage() {
           {/* CHANGE: Reduced horizontal padding for mobile */}
           <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-6">
             <div className="text-white text-center">
-              <h1 className="text-3xl sm:text-3xl lg:text-6xl font-black font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0 lg:whitespace-nowrap">
+              <h1 className="text-[2.75rem] sm:text-[3rem] lg:text-6xl font-black font-sans leading-tight tracking-tight text-white drop-shadow-2xl mt-6 sm:mt-0 lg:whitespace-nowrap">
                 Master Culture.{" "}
                 <br className="lg:hidden" />
                 <span className="text-[#F5C518]">Win Globally.</span>
