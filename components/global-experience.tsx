@@ -7,16 +7,13 @@ const stats = [
   {
     label: "Lived in",
     value: (
-      <>
-        <span className="block whitespace-nowrap">
-          <span className="text-[#F5C518]">6</span>{" "}
-          <span className="text-base font-medium text-slate-100 sm:text-lg lg:text-xl">countries</span>
-        </span>
-        <span className="mt-1.5 block whitespace-nowrap">
-          <span className="text-[#F5C518]">3</span>{" "}
-          <span className="text-base font-medium text-slate-100 sm:text-lg lg:text-xl">continents</span>
-        </span>
-      </>
+      <span className="whitespace-nowrap">
+        <span className="text-[#F5C518]">6</span>{" "}
+        <span className="text-[0.45em] font-medium text-slate-100">countries</span>{" "}
+        <span className="text-[0.4em] text-slate-300">·</span>{" "}
+        <span className="text-[#F5C518]">3</span>{" "}
+        <span className="text-[0.45em] font-medium text-slate-100">continents</span>
+      </span>
     ),
     wide: true,
   },
@@ -406,11 +403,11 @@ export function GlobalExperience() {
 
       <MapScroller />
 
-      <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 items-end gap-x-6 gap-y-10 px-4 sm:mt-14 sm:px-6 md:grid-cols-3 md:gap-8">
+      <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 items-end gap-x-6 gap-y-10 px-4 sm:mt-14 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className={`flex flex-col items-center text-center ${stat.wide ? "col-span-2 md:col-span-1" : ""}`}
+            className={`flex flex-col items-center text-center ${stat.wide ? "col-span-2 lg:col-span-1" : ""}`}
           >
             <dt className="order-2 mt-3 text-[13px] font-semibold uppercase leading-tight tracking-[0.08em] text-[#F6E7B0] sm:mt-4 sm:text-sm sm:tracking-[0.12em]">
               {stat.label}
