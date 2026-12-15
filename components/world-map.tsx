@@ -63,6 +63,9 @@ const keyCities: KeyCity[] = [
 ]
 
 const otherLocations: Place[] = [
+  { name: "Anchorage", lat: 61.22, lon: -149.9 },
+  { name: "Fairbanks", lat: 64.84, lon: -147.72 },
+  { name: "Valdez", lat: 61.13, lon: -146.35 },
   { name: "Vancouver", lat: 49.28, lon: -123.12 },
   { name: "Denver", lat: 39.74, lon: -104.99 },
   { name: "Chicago", lat: 41.88, lon: -87.63 },
@@ -82,6 +85,8 @@ const otherLocations: Place[] = [
   { name: "Barcelona", lat: 41.39, lon: 2.17 },
   { name: "Rome", lat: 41.9, lon: 12.5 },
   { name: "Mumbai", lat: 19.08, lon: 72.88 },
+  { name: "Jakarta", lat: -6.21, lon: 106.85 },
+  { name: "Manila", lat: 14.6, lon: 120.98 },
   { name: "Guangzhou", lat: 23.13, lon: 113.26 },
   { name: "Shanghai", lat: 31.23, lon: 121.47 },
   { name: "Seoul", lat: 37.57, lon: 126.98 },
@@ -89,6 +94,9 @@ const otherLocations: Place[] = [
   { name: "Novosibirsk", lat: 55.01, lon: 82.94 },
   { name: "Irkutsk", lat: 52.29, lon: 104.3 },
   { name: "Khabarovsk", lat: 48.48, lon: 135.08 },
+  { name: "Cairns", lat: -16.92, lon: 145.77 },
+  { name: "Brisbane", lat: -27.47, lon: 153.03 },
+  { name: "Melbourne", lat: -37.81, lon: 144.96 },
   { name: "Auckland", lat: -36.85, lon: 174.76 },
   { name: "Taipei", lat: 25.03, lon: 121.57 },
   { name: "Hong Kong", lat: 22.32, lon: 114.17 },
