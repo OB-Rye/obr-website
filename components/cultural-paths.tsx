@@ -89,11 +89,14 @@ export function CulturalPaths() {
         <h2 className="mx-auto max-w-4xl text-center text-[calc(2.25rem*0.88)] font-black leading-[1.08] tracking-tight sm:text-[calc(3rem*0.88)] lg:text-[calc(3.75rem*0.88)]">
           <Reveal as="span" className="block text-[#081422]">
             <span className="lg:whitespace-nowrap">Cultural barriers kill</span>{" "}
+            <br className="sm:hidden" />
             <br className="hidden lg:inline" />
             deals and teams.
           </Reveal>
           <Reveal as="span" delay={280} className="mt-4 block text-cyan-700 sm:mt-5">
-            Cultural intelligence builds trust and drives results.
+            Cultural intelligence <br className="sm:hidden" />
+            builds trust and <br className="sm:hidden" />
+            drives results.
           </Reveal>
         </h2>
 
@@ -103,7 +106,8 @@ export function CulturalPaths() {
               How I can help
             </p>
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#081422] sm:text-3xl lg:text-4xl">
-              Turn Culture into Your Competitive Edge
+              Turn Culture into Your <br className="sm:hidden" />
+              Competitive Edge
             </h3>
           </Reveal>
         </div>
@@ -141,7 +145,8 @@ export function CulturalPaths() {
         <div className="mx-auto mt-16 max-w-3xl text-center sm:mt-20">
           <Reveal>
             <p className="text-2xl font-bold leading-snug tracking-tight text-[#081422] sm:text-3xl lg:text-4xl">
-              Ready to strengthen your <span className="text-cyan-700">global business?</span>
+              Ready to strengthen your <br className="sm:hidden" />
+              <span className="text-cyan-700">global business?</span>
             </p>
             <div className="mt-8">
               <a href="/contact">
