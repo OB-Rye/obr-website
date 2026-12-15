@@ -163,7 +163,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-xl font-semibold text-cyan-300 tracking-widest uppercase">
-                INSIGHT FROM SILICON VALLEY
+                INSIGHTS FROM SILICON VALLEY
               </p>
 
               <p className="mt-7 sm:mt-10 text-2xl sm:text-xl lg:text-3xl text-white leading-tight sm:leading-relaxed max-w-4xl lg:max-w-5xl mx-auto font-light tracking-wide drop-shadow-lg">
