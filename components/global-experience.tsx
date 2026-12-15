@@ -382,7 +382,7 @@ function MapScroller() {
       </div>
       {canScroll && showText && (
         <p className="mx-auto mt-3 max-w-md px-4 text-center text-sm font-semibold leading-snug tracking-wide text-[#F5C518] min-[1120px]:hidden">
-          Swipe to explore where I lived and <span className="whitespace-nowrap">worked <span className="obr-swipe-hint inline-block">→</span></span>
+          Where I lived and worked
         </p>
       )}
     </div>

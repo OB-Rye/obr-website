@@ -85,6 +85,7 @@ const otherLocations: Place[] = [
   { name: "Barcelona", lat: 41.39, lon: 2.17 },
   { name: "Rome", lat: 41.9, lon: 12.5 },
   { name: "Mumbai", lat: 19.08, lon: 72.88 },
+  { name: "Hua Hin", lat: 12.57, lon: 99.96 },
   { name: "Jakarta", lat: -6.21, lon: 106.85 },
   { name: "Manila", lat: 14.6, lon: 120.98 },
   { name: "Guangzhou", lat: 23.13, lon: 113.26 },
