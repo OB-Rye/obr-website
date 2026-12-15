@@ -64,20 +64,37 @@ function MapScroller() {
     if (!el) return
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    // Eastbound leg is the one the reader should notice. A short hold, then return.
-    const outward = 10000
+    // Mostly constant speed. The first and last 8% ease in and out so the
+    // middle of the trip does not rush.
+    const outward = 22000
     const hold = 800
-    const back = 10000
+    const back = 12000
+    const startDelay = 2000
     const visibleStart = 0.45
     const visiblePause = 0.28
+    const easeEdge = 0.08
+
+    const easeEnds = (p: number) => {
+      if (p <= 0) return 0
+      if (p >= 1) return 1
+      const v = 1 / (1 - easeEdge)
+      const integral = (u: number) => u * u * u - 0.5 * u * u * u * u
+      if (p < easeEdge) return v * easeEdge * integral(p / easeEdge)
+      const cruised = v * easeEdge * 0.5 + v * (Math.min(p, 1 - easeEdge) - easeEdge)
+      if (p <= 1 - easeEdge) return cruised
+      const u = (p - (1 - easeEdge)) / easeEdge
+      return cruised + v * easeEdge * (u - integral(u))
+    }
 
     let frame = 0
+    let delayFrame = 0
     let dead = false
     let stopped = false
     let completed = false
     let running = false
     let elapsed = 0
     let last = 0
+    let delayStart = 0
     // The phone hero is only 60vh, so the map is already ~45% visible at the
     // top of the page. Wait until the page actually scrolls before panning,
     // otherwise the trip finishes while the reader is still on the hero.
@@ -113,10 +130,16 @@ function MapScroller() {
       el.style.scrollSnapType = ""
     }
 
+    const clearDelay = () => {
+      delayStart = 0
+      cancelAnimationFrame(delayFrame)
+    }
+
     const stopPan = () => {
       if (dead || stopped || completed) return
       stopped = true
       running = false
+      clearDelay()
       cancelAnimationFrame(frame)
       releaseScroll()
       el.dataset.mapPan = "cancelled"
@@ -141,13 +164,11 @@ function MapScroller() {
       const total = outward + hold + back
       let next = 0
       if (elapsed < outward) {
-        const p = elapsed / outward
-        next = Math.sin((p * Math.PI) / 2) * max
+        next = easeEnds(elapsed / outward) * max
       } else if (elapsed < outward + hold) {
         next = max
       } else if (elapsed < total) {
-        const p = (elapsed - outward - hold) / back
-        next = max * (1 - Math.sin((p * Math.PI) / 2))
+        next = max * (1 - easeEnds((elapsed - outward - hold) / back))
       } else {
         el.scrollLeft = 0
         completed = true
@@ -184,11 +205,39 @@ function MapScroller() {
       if (!stopped && !completed) el.dataset.mapPan = "paused"
     }
 
+    const watchDelay = (now: number) => {
+      if (dead || stopped || completed || running || !delayStart) return
+      if (now - delayStart >= startDelay) {
+        clearDelay()
+        startOrResume()
+        return
+      }
+      delayFrame = requestAnimationFrame(watchDelay)
+    }
+
     const updateVisibility = () => {
-      if (dead || stopped || completed) return
+      if (reduce || dead || stopped || completed) return
       const ratio = visibleRatio()
-      if (running && ratio < visiblePause) pause()
-      else if (!running && ratio >= visibleStart) startOrResume()
+      if (running) {
+        if (ratio < visiblePause) pause()
+        return
+      }
+      if (ratio < visibleStart || !armed) {
+        if (delayStart) {
+          clearDelay()
+          el.dataset.mapPan = elapsed > 0 ? "paused" : "idle"
+        }
+        return
+      }
+      if (elapsed > 0) {
+        startOrResume()
+        return
+      }
+      if (!delayStart) {
+        delayStart = performance.now()
+        el.dataset.mapPan = "waiting"
+        delayFrame = requestAnimationFrame(watchDelay)
+      }
     }
 
     const onPageScroll = () => {
@@ -235,11 +284,11 @@ function MapScroller() {
     el.addEventListener("touchcancel", onTouchEnd, { passive: true })
     el.addEventListener("pointerdown", onPointerDown)
     el.addEventListener("wheel", onWheel, { passive: true })
-    window.addEventListener("scroll", onPageScroll, { passive: true })
     syncEdges()
 
     let viewObserver: IntersectionObserver | undefined
     if (!reduce) {
+      window.addEventListener("scroll", onPageScroll, { passive: true })
       el.dataset.mapPan = "idle"
       viewObserver = new IntersectionObserver(() => updateVisibility(), {
         threshold: [0, 0.25, 0.4, 0.45, 0.5, 0.75, 1],
@@ -256,6 +305,7 @@ function MapScroller() {
     return () => {
       dead = true
       running = false
+      clearDelay()
       cancelAnimationFrame(frame)
       releaseScroll()
       viewObserver?.disconnect()
