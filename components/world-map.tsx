@@ -44,6 +44,7 @@ export function projectPercent(lon: number, lat: number) {
 const keyCities: KeyCity[] = [
   { name: "Silicon Valley", lat: 37.39, lon: -122.08, primary: true, label: { x: 14.9, y: 24.6, anchor: "end" } },
   { name: "Los Angeles", lat: 34.05, lon: -118.24, primary: true, label: { x: 15.9, y: 35.2, anchor: "end" } },
+  { name: "Hilo", lat: 19.72, lon: -155.08, label: { x: 5.4, y: 40.2, anchor: "end" } },
   { name: "New York", lat: 40.71, lon: -74.01, label: { x: 30.7, y: 22.8, anchor: "start" } },
   { name: "Buenos Aires", lat: -34.6, lon: -58.38, label: { x: 35.3, y: 85.6, anchor: "start" } },
   { name: "Oslo", lat: 59.91, lon: 10.75, primary: true, label: { x: 51.5, y: 8.0, anchor: "end" } },
@@ -75,8 +76,20 @@ const otherLocations: Place[] = [
   { name: "Lagos", lat: 6.52, lon: 3.38 },
   { name: "Nairobi", lat: -1.29, lon: 36.82 },
   { name: "Cape Town", lat: -33.92, lon: 18.42 },
+  { name: "Miami", lat: 25.76, lon: -80.19 },
+  { name: "Lisbon", lat: 38.72, lon: -9.14 },
+  { name: "Madrid", lat: 40.42, lon: -3.7 },
+  { name: "Barcelona", lat: 41.39, lon: 2.17 },
+  { name: "Rome", lat: 41.9, lon: 12.5 },
   { name: "Mumbai", lat: 19.08, lon: 72.88 },
+  { name: "Guangzhou", lat: 23.13, lon: 113.26 },
   { name: "Shanghai", lat: 31.23, lon: 121.47 },
+  { name: "Seoul", lat: 37.57, lon: 126.98 },
+  { name: "Moscow", lat: 55.76, lon: 37.62 },
+  { name: "Novosibirsk", lat: 55.01, lon: 82.94 },
+  { name: "Irkutsk", lat: 52.29, lon: 104.3 },
+  { name: "Khabarovsk", lat: 48.48, lon: 135.08 },
+  { name: "Auckland", lat: -36.85, lon: 174.76 },
   { name: "Taipei", lat: 25.03, lon: 121.57 },
   { name: "Hong Kong", lat: 22.32, lon: 114.17 },
 ]
@@ -166,7 +179,7 @@ export function WorldMap() {
       className={`relative w-full ${inView ? "obr-map-inview" : ""}`}
       style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
       role="img"
-      aria-label="World map of Ole Bent Rye's career locations. Labeled places: Silicon Valley, Los Angeles, New York, Buenos Aires, Oslo, Stockholm, Paris, Johannesburg, Dubai, New Delhi, Bengaluru, Bangkok, Hanoi, Singapore, Beijing, Tokyo, and Sydney. Smaller dots mark other business locations."
+      aria-label="World map of Ole Bent Rye's career locations. Labeled places: Hilo, Silicon Valley, Los Angeles, New York, Buenos Aires, Oslo, Stockholm, Paris, Johannesburg, Dubai, New Delhi, Bengaluru, Bangkok, Hanoi, Singapore, Beijing, Tokyo, and Sydney. Smaller dots mark other business locations."
     >
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
