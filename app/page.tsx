@@ -177,7 +177,7 @@ export default function HomePage() {
                     size="lg"
                     className="bg-[#F5C518] text-[#081422] hover:bg-[#E8B40E] border-0 shadow-[0_8px_22px_rgba(8,20,34,0.32)] text-base sm:text-lg px-6 py-3 sm:px-12 sm:py-6 rounded-full font-bold tracking-wide transition-colors duration-200"
                   >
-                    Book Free Strategy Call
+                    Book a Free Strategy Call
                   </Button>
                 </a>
               </div>
