@@ -24,6 +24,7 @@ type KeyCity = {
   lat: number
   lon: number
   label: Placement
+  primary?: boolean
 }
 
 type Place = {
@@ -41,20 +42,20 @@ export function projectPercent(lon: number, lat: number) {
 }
 
 const keyCities: KeyCity[] = [
-  { name: "Silicon Valley", lat: 37.39, lon: -122.08, label: { x: 14.9, y: 24.6, anchor: "end" } },
-  { name: "Los Angeles", lat: 34.05, lon: -118.24, label: { x: 15.9, y: 35.2, anchor: "end" } },
+  { name: "Silicon Valley", lat: 37.39, lon: -122.08, primary: true, label: { x: 14.9, y: 24.6, anchor: "end" } },
+  { name: "Los Angeles", lat: 34.05, lon: -118.24, primary: true, label: { x: 15.9, y: 35.2, anchor: "end" } },
   { name: "New York", lat: 40.71, lon: -74.01, label: { x: 30.7, y: 22.8, anchor: "start" } },
   { name: "Buenos Aires", lat: -34.6, lon: -58.38, label: { x: 35.3, y: 85.6, anchor: "start" } },
-  { name: "Oslo", lat: 59.91, lon: 10.75, label: { x: 51.5, y: 8.0, anchor: "end" } },
-  { name: "Stockholm", lat: 59.33, lon: 18.07, label: { x: 56.4, y: 8.2, anchor: "start" } },
+  { name: "Oslo", lat: 59.91, lon: 10.75, primary: true, label: { x: 51.5, y: 8.0, anchor: "end" } },
+  { name: "Stockholm", lat: 59.33, lon: 18.07, primary: true, label: { x: 56.4, y: 8.2, anchor: "start" } },
   { name: "Paris", lat: 48.86, lon: 2.35, label: { x: 49.0, y: 21.6, anchor: "end" } },
   { name: "Johannesburg", lat: -26.2, lon: 28.05, label: { x: 56.3, y: 77.8, anchor: "end" } },
   { name: "Dubai", lat: 25.2, lon: 55.27, label: { x: 66.7, y: 42.6, anchor: "start" } },
   { name: "New Delhi", lat: 28.61, lon: 77.21, label: { x: 70.0, y: 31.6, anchor: "end" } },
   { name: "Bengaluru", lat: 12.97, lon: 77.59, label: { x: 70.0, y: 54.8, anchor: "end" } },
   { name: "Hanoi", lat: 21.03, lon: 105.85, label: { x: 77.9, y: 39.2, anchor: "end" } },
-  { name: "Bangkok", lat: 13.76, lon: 100.5, label: { x: 79.4, y: 52.4, anchor: "start" } },
-  { name: "Singapore", lat: 1.35, lon: 103.82, label: { x: 80.4, y: 63.6, anchor: "start" } },
+  { name: "Bangkok", lat: 13.76, lon: 100.5, primary: true, label: { x: 79.4, y: 52.4, anchor: "start" } },
+  { name: "Singapore", lat: 1.35, lon: 103.82, primary: true, label: { x: 80.4, y: 63.6, anchor: "start" } },
   { name: "Beijing", lat: 39.9, lon: 116.41, label: { x: 80.7, y: 23.6, anchor: "end" } },
   { name: "Tokyo", lat: 35.68, lon: 139.65, label: { x: 90.2, y: 28.4, anchor: "start" } },
   { name: "Sydney", lat: -33.87, lon: 151.21, label: { x: 90.5, y: 84.2, anchor: "end" } },
@@ -106,12 +107,25 @@ function markerMotion(delay: number): { className: string; style: CSSProperties 
   }
 }
 
-function CityLabel({ name, placement, delay }: { name: string; placement: Placement; delay: number }) {
+function CityLabel({
+  name,
+  placement,
+  delay,
+  primary,
+}: {
+  name: string
+  placement: Placement
+  delay: number
+  primary?: boolean
+}) {
   const motionProps = markerMotion(delay)
+  const type = primary
+    ? "text-[13px] font-bold min-[1120px]:text-sm"
+    : "text-xs font-semibold min-[1120px]:text-[13px]"
 
   return (
     <span
-      className={`pointer-events-none absolute whitespace-nowrap rounded-sm bg-[#061018]/85 px-1 py-px text-xs font-semibold leading-none tracking-wide text-[#F5C518] shadow-[0_0_0_1px_rgba(6,16,24,0.8),0_1px_2px_rgba(0,0,0,0.9)] min-[1120px]:text-[13px] ${anchorClass[placement.anchor]} ${motionProps.className}`}
+      className={`pointer-events-none absolute whitespace-nowrap rounded-sm bg-[#061018]/85 px-1 py-px leading-none tracking-wide text-[#F5C518] shadow-[0_0_0_1px_rgba(6,16,24,0.8),0_1px_2px_rgba(0,0,0,0.9)] ${type} ${anchorClass[placement.anchor]} ${motionProps.className}`}
       style={{
         left: `${placement.x}%`,
         top: `${placement.y}%`,
@@ -162,11 +176,30 @@ export function WorldMap() {
             transition: opacity 700ms ease-out;
           }
         }
+        @media (prefers-reduced-motion: no-preference) {
+          .obr-map-inview .obr-primary-ring {
+            animation: obr-halo-pulse 3.6s ease-in-out infinite;
+          }
+        }
+        @keyframes obr-halo-pulse {
+          0%, 100% { transform: translate(-50%, -50%) scale(1); }
+          50% { transform: translate(-50%, -50%) scale(1.28); }
+        }
         @media (prefers-reduced-motion: reduce) {
           .obr-map-marker {
             opacity: 1 !important;
             transition: none !important;
           }
+          .obr-swipe-hint { animation: none !important; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .obr-swipe-hint {
+            animation: obr-swipe-nudge 1.8s ease-in-out infinite;
+          }
+        }
+        @keyframes obr-swipe-nudge {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(5px); }
         }
       `}</style>
       <svg
@@ -243,15 +276,33 @@ export function WorldMap() {
             aria-hidden="true"
           >
             <span
-              className={`absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518]/25 blur-[3px] sm:h-9 sm:w-9 ${motionProps.className}`}
+              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[3px] ${motionProps.className} ${
+                city.primary
+                  ? "h-8 w-8 bg-[#F5C518]/40 sm:h-11 sm:w-11"
+                  : "h-6 w-6 bg-[#F5C518]/25 sm:h-9 sm:w-9"
+              }`}
+              style={motionProps.style}
+            />
+            {city.primary && (
+              <span
+                className={`obr-primary-ring absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518]/75 sm:h-7 sm:w-7 ${motionProps.className}`}
+                style={motionProps.style}
+              />
+            )}
+            <span
+              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border ${motionProps.className} ${
+                city.primary
+                  ? "h-[18px] w-[18px] border-[#F5C518] sm:h-6 sm:w-6"
+                  : "h-3.5 w-3.5 border-[#F5C518]/80 sm:h-[18px] sm:w-[18px]"
+              }`}
               style={motionProps.style}
             />
             <span
-              className={`absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F5C518]/80 sm:h-[18px] sm:w-[18px] ${motionProps.className}`}
-              style={motionProps.style}
-            />
-            <span
-              className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] shadow-[0_0_10px_2px_rgba(245,197,24,0.85)] sm:h-2 sm:w-2 ${motionProps.className}`}
+              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C518] ${motionProps.className} ${
+                city.primary
+                  ? "h-2 w-2 shadow-[0_0_12px_3px_rgba(245,197,24,0.95)] sm:h-2.5 sm:w-2.5"
+                  : "h-1.5 w-1.5 shadow-[0_0_10px_2px_rgba(245,197,24,0.85)] sm:h-2 sm:w-2"
+              }`}
               style={motionProps.style}
             />
           </span>
@@ -259,7 +310,13 @@ export function WorldMap() {
       })}
 
       {keyCities.map((city) => (
-        <CityLabel key={city.name} name={city.name} placement={city.label} delay={delayByLon.get(city.lon) ?? 0} />
+        <CityLabel
+          key={city.name}
+          name={city.name}
+          placement={city.label}
+          delay={delayByLon.get(city.lon) ?? 0}
+          primary={city.primary}
+        />
       ))}
     </div>
   )
