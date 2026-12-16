@@ -52,7 +52,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-between gap-3">
           <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <img src="/logos/obr-mark.svg" alt="" className="h-9 w-auto shrink-0 sm:h-11" />
-            <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base lg:text-lg">
+            <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base lg:text-[19.44px]">
               Ole Bent Rye
             </span>
           </a>
@@ -63,7 +63,7 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
-              className="mr-8 inline-flex items-baseline gap-1 whitespace-nowrap text-[15px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A]"
+              className="mr-8 inline-flex items-baseline gap-1 whitespace-nowrap text-[16.8px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A]"
             >
               <span aria-hidden="true">Å leve livet i alle fargar</span>
               <span aria-hidden="true" className="text-[0.95em] leading-none">
@@ -80,7 +80,7 @@ export function SiteHeader() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 text-[15px] font-medium text-white transition-colors hover:text-white/80"
+                  className="flex items-center gap-1 text-[16.8px] font-medium text-white transition-colors hover:text-white/80"
                   aria-expanded={servicesOpen}
                   aria-haspopup="true"
                   onClick={() => setServicesOpen((open) => !open)}
@@ -112,10 +112,10 @@ export function SiteHeader() {
                 )}
               </div>
 
-              <a href="/about" className="whitespace-nowrap text-[15px] font-medium text-white transition-colors hover:text-white/80">
+              <a href="/about" className="whitespace-nowrap text-[16.8px] font-medium text-white transition-colors hover:text-white/80">
                 About Me
               </a>
-              <a href="/contact" className="whitespace-nowrap text-[15px] font-medium text-white transition-colors hover:text-white/80">
+              <a href="/contact" className="whitespace-nowrap text-[16.8px] font-medium text-white transition-colors hover:text-white/80">
                 Contact
               </a>
               <a
