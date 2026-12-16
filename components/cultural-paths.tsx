@@ -115,7 +115,10 @@ export function CulturalPaths() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 lg:grid-cols-3 lg:gap-7">
           {paths.map((path, index) => (
             <Reveal key={path.title} delay={index * 140}>
-              <article className="group relative rounded-3xl shadow-[0_16px_40px_rgba(8,20,34,0.12)] transition duration-500 motion-reduce:transition-none motion-reduce:lg:hover:translate-y-0 lg:hover:-translate-y-2 lg:hover:shadow-[0_22px_50px_rgba(8,20,34,0.18),0_0_0_1px_#F5C518,0_0_28px_rgba(245,197,24,0.45)]">
+              <article
+                id={path.title.toLowerCase()}
+                className="group relative scroll-mt-28 rounded-3xl shadow-[0_16px_40px_rgba(8,20,34,0.12)] transition duration-500 motion-reduce:transition-none motion-reduce:lg:hover:translate-y-0 lg:hover:-translate-y-2 lg:hover:shadow-[0_22px_50px_rgba(8,20,34,0.18),0_0_0_1px_#F5C518,0_0_28px_rgba(245,197,24,0.45)]"
+              >
                 <div className="relative h-[26rem] overflow-hidden rounded-3xl sm:h-[28rem]">
                   <img
                     src={path.image}
