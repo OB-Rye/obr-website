@@ -62,9 +62,13 @@ export function SiteHeader() {
               href={NORWEGIAN_SITE}
               target="_blank"
               rel="noopener noreferrer"
-              className="mr-8 whitespace-nowrap text-[15px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A]"
+              aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
+              className="mr-8 inline-flex items-baseline gap-1 whitespace-nowrap text-[15px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A]"
             >
-              Å leve livet i alle fargar
+              <span aria-hidden="true">Å leve livet i alle fargar</span>
+              <span aria-hidden="true" className="text-[0.95em] leading-none">
+                ↗
+              </span>
             </a>
 
             <div className="flex items-center gap-6">
@@ -149,10 +153,14 @@ export function SiteHeader() {
               href={NORWEGIAN_SITE}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-3 text-base font-semibold text-[#F5C518]"
+              aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
+              className="inline-flex items-baseline gap-1 px-3 py-3 text-base font-semibold text-[#F5C518]"
               onClick={closeMenus}
             >
-              Å leve livet i alle fargar
+              <span aria-hidden="true">Å leve livet i alle fargar</span>
+              <span aria-hidden="true" className="text-[0.95em] leading-none">
+                ↗
+              </span>
             </a>
             <button
               type="button"
