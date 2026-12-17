@@ -49,10 +49,10 @@ export function SiteHeader() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[999999] border-0 bg-gradient-to-b from-black/80 via-black/55 to-transparent shadow-none outline-none ring-0 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4">
-        <div className="flex items-center justify-between gap-3">
-          <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <img src="/logos/obr-mark.svg" alt="" className="h-9 w-auto shrink-0 sm:h-11" />
-            <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base lg:text-[19.44px]">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <a href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <img src="/logos/obr-mark.svg" alt="" className="h-8 w-auto shrink-0 sm:h-11" />
+            <span className="whitespace-nowrap text-[12px] font-bold tracking-tight text-white sm:text-base lg:text-[19.44px]">
               Ole Bent Rye
             </span>
           </a>
