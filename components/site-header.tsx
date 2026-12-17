@@ -130,7 +130,7 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 lg:hidden">
+          <div className="flex shrink-0 items-center gap-3 lg:hidden">
             <a
               href={NORWEGIAN_SITE}
               target="_blank"
