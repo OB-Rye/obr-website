@@ -147,21 +147,21 @@ export function SiteHeader() {
           </button>
         </div>
 
+        <a
+          href={NORWEGIAN_SITE}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
+          className="mt-1 flex min-h-11 items-center justify-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A] lg:hidden"
+        >
+          <span aria-hidden="true">Å leve livet i alle fargar</span>
+          <span aria-hidden="true" className="text-[0.95em] leading-none">
+            ↗
+          </span>
+        </a>
+
         {menuOpen && (
           <div className="mt-3 flex flex-col rounded-2xl bg-[#081422]/95 p-2 lg:hidden">
-            <a
-              href={NORWEGIAN_SITE}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
-              className="inline-flex items-baseline gap-1 px-3 py-3 text-base font-semibold text-[#F5C518]"
-              onClick={closeMenus}
-            >
-              <span aria-hidden="true">Å leve livet i alle fargar</span>
-              <span aria-hidden="true" className="text-[0.95em] leading-none">
-                ↗
-              </span>
-            </a>
             <button
               type="button"
               className="flex items-center justify-between px-3 py-3 text-left text-base font-medium text-white"
