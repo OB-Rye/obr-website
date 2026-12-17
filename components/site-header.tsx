@@ -130,35 +130,36 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-white lg:hidden"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+          <div className="flex shrink-0 items-center gap-1 lg:hidden">
+            <a
+              href={NORWEGIAN_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
+              className="inline-flex min-h-11 items-center whitespace-nowrap text-[12px] font-semibold leading-none text-[#F5C518] transition-colors hover:text-[#FFE58A] min-[375px]:text-[13px]"
+            >
+              <span aria-hidden="true">Å leve livet i alle fargar</span>
+              <span aria-hidden="true" className="ml-0.5 text-[0.95em]">
+                ↗
+              </span>
+            </a>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-white"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {menuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-
-        <a
-          href={NORWEGIAN_SITE}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
-          className="mt-1 flex min-h-11 items-center justify-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A] lg:hidden"
-        >
-          <span aria-hidden="true">Å leve livet i alle fargar</span>
-          <span aria-hidden="true" className="text-[0.95em] leading-none">
-            ↗
-          </span>
-        </a>
 
         {menuOpen && (
           <div className="mt-3 flex flex-col rounded-2xl bg-[#081422]/95 p-2 lg:hidden">
