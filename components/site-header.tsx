@@ -49,10 +49,10 @@ export function SiteHeader() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[999999] border-0 bg-gradient-to-b from-black/80 via-black/55 to-transparent shadow-none outline-none ring-0 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4">
-        <div className="flex items-center justify-between gap-3">
-          <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <img src="/logos/obr-mark.svg" alt="" className="h-9 w-auto shrink-0 sm:h-11" />
-            <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base lg:text-[19.44px]">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <a href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <img src="/logos/obr-mark.svg" alt="" className="h-8 w-auto shrink-0 sm:h-11" />
+            <span className="whitespace-nowrap text-[12px] font-bold tracking-tight text-white sm:text-base lg:text-[19.44px]">
               Ole Bent Rye
             </span>
           </a>
@@ -130,35 +130,36 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-white lg:hidden"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+          <div className="flex shrink-0 items-center gap-1 lg:hidden">
+            <a
+              href={NORWEGIAN_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
+              className="inline-flex min-h-11 items-center whitespace-nowrap text-[12px] font-semibold leading-none text-[#F5C518] transition-colors hover:text-[#FFE58A] min-[375px]:text-[13px]"
+            >
+              <span aria-hidden="true">Å leve livet i alle fargar</span>
+              <span aria-hidden="true" className="ml-0.5 text-[0.95em]">
+                ↗
+              </span>
+            </a>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-white"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {menuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-
-        <a
-          href={NORWEGIAN_SITE}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Å leve livet i alle fargar, opens his Norwegian site in a new tab"
-          className="mt-1 flex min-h-11 items-center justify-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#F5C518] transition-colors hover:text-[#FFE58A] lg:hidden"
-        >
-          <span aria-hidden="true">Å leve livet i alle fargar</span>
-          <span aria-hidden="true" className="text-[0.95em] leading-none">
-            ↗
-          </span>
-        </a>
 
         {menuOpen && (
           <div className="mt-3 flex flex-col rounded-2xl bg-[#081422]/95 p-2 lg:hidden">
