@@ -13,6 +13,7 @@ import {
   listDatesInclusive,
   osloDateString,
   planGeoHit,
+  resolveGeoEnvironment,
   resolveRedisCredentials,
   shouldSkipHit,
   summarizeDailyGeo,
@@ -52,8 +53,9 @@ const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 async function withEnv(values: Record<string, string | undefined>, run: () => Promise<void>) {
+  const keys = new Set<string>([...REDIS_ENV_KEYS, ...Object.keys(values)]);
   const previous = new Map<string, string | undefined>();
-  for (const key of REDIS_ENV_KEYS) previous.set(key, process.env[key]);
+  for (const key of keys) previous.set(key, process.env[key]);
   for (const key of REDIS_ENV_KEYS) delete process.env[key];
   for (const [key, value] of Object.entries(values)) {
     if (value === undefined) delete process.env[key];
@@ -66,6 +68,18 @@ async function withEnv(values: Record<string, string | undefined>, run: () => Pr
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }
+  }
+}
+
+function withVercelEnv<T>(env: string | undefined, run: () => T): T {
+  const previous = process.env.VERCEL_ENV;
+  if (env === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = env;
+  try {
+    return run();
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previous;
   }
 }
 
@@ -143,7 +157,7 @@ describe("geo header extraction", () => {
     assert.equal(osloDateString(now), "2026-12-18");
     assert.equal(osloDateString(new Date("2026-06-15T22:30:00.000Z")), "2026-06-16");
 
-    const writes = planGeoHit(
+    const writes = withVercelEnv("production", () => planGeoHit(
       headers({
         "user-agent": BROWSER_UA,
         "x-vercel-ip-country": "NO",
@@ -151,7 +165,7 @@ describe("geo header extraction", () => {
         "x-vercel-ip-city": "F%C3%B8rde",
       }),
       now,
-    );
+    ));
     assert.ok(writes);
     assert.deepEqual(
       writes.map((write) => write.op),
@@ -185,6 +199,51 @@ describe("geo header extraction", () => {
       if (write.op === "expire") assert.equal(write.seconds, KEY_TTL_SECONDS);
       if (write.op !== "set") assert.match(write.key, /^obrye:geo:(country|region|city|total):2026-12-18$/);
     }
+  });
+
+  it("writes production hits to obrye and every other environment to obrye-preview", () => {
+    const now = new Date("2026-12-17T12:00:00.000Z");
+    const requestHeaders = headers({
+      "user-agent": BROWSER_UA,
+      "x-vercel-ip-country": "NO",
+      "x-vercel-ip-country-region": "Oslo",
+      "x-vercel-ip-city": "Oslo",
+    });
+
+    const production = withVercelEnv("production", () => ({
+      scope: resolveGeoEnvironment(),
+      writes: planGeoHit(requestHeaders, now),
+    }));
+    assert.deepEqual(production.scope, { environment: "production", keyPrefix: "obrye" });
+    assert.ok(production.writes);
+    assert.equal(production.writes.every((write) => write.key.startsWith("obrye:")), true);
+    assert.equal(production.writes.some((write) => write.key.startsWith("obrye-preview:")), false);
+    assert.equal(
+      production.writes.some((write) => write.key === "obrye:geo:country:2026-12-17"),
+      true,
+    );
+
+    const preview = withVercelEnv("preview", () => ({
+      scope: resolveGeoEnvironment(),
+      writes: planGeoHit(requestHeaders, now),
+    }));
+    assert.deepEqual(preview.scope, { environment: "preview", keyPrefix: "obrye-preview" });
+    assert.ok(preview.writes);
+    assert.equal(preview.writes.every((write) => write.key.startsWith("obrye-preview:")), true);
+    assert.equal(preview.writes.some((write) => /^obrye:/.test(write.key)), false);
+    assert.equal(
+      preview.writes.some((write) => write.key === "obrye-preview:geo:total:2026-12-17"),
+      true,
+    );
+    assert.equal(
+      preview.writes.some((write) => write.key === "obrye-preview:geo:meta:last_hit_at"),
+      true,
+    );
+
+    const local = withVercelEnv(undefined, () => resolveGeoEnvironment());
+    assert.deepEqual(local, { environment: "development", keyPrefix: "obrye-preview" });
+    const development = withVercelEnv("development", () => resolveGeoEnvironment());
+    assert.deepEqual(development, { environment: "development", keyPrefix: "obrye-preview" });
   });
 });
 
@@ -247,6 +306,8 @@ describe("redis configuration", () => {
       assert.equal(stats.timezone, "Europe/Oslo");
       assert.equal(stats.health.redisConfigured, false);
       assert.equal(stats.health.ok, false);
+      assert.equal(stats.environment, resolveGeoEnvironment().environment);
+      assert.equal(stats.keyPrefix, resolveGeoEnvironment().keyPrefix);
       assert.equal("weekly" in stats, true);
       if ("weekly" in stats) {
         assert.equal(listDatesInclusive(stats.weekly.from, stats.weekly.to).length, 7);
@@ -331,6 +392,8 @@ describe("GET /api/geo-stats", () => {
       const body = await valid.json();
       assert.equal(body.metric, "geographical_page_views");
       assert.equal(body.site, "obrye.global");
+      assert.equal(body.environment, resolveGeoEnvironment().environment);
+      assert.equal(body.keyPrefix, resolveGeoEnvironment().keyPrefix);
       assert.equal(body.health.totalPageViews7d, 0);
       assert.equal(body.health.totalPageViews30d, 0);
       assert.ok(body.weekly);
@@ -364,6 +427,41 @@ describe("GET /api/geo-stats", () => {
         }),
       );
       assert.equal(tooLong.status, 400);
+    });
+
+    await withEnv({ GEO_STATS_TOKEN: "test-secret-value", VERCEL_ENV: "preview" }, async () => {
+      const response = await geoStats(
+        new Request("https://obrye.global/api/geo-stats", {
+          headers: { authorization: "Bearer test-secret-value" },
+        }),
+      );
+      assert.equal(response.status, 200);
+      const body = await response.json();
+      assert.equal(body.environment, "preview");
+      assert.equal(body.keyPrefix, "obrye-preview");
+    });
+
+    await withEnv({ GEO_STATS_TOKEN: "test-secret-value", VERCEL_ENV: "production" }, async () => {
+      const response = await geoStats(
+        new Request("https://obrye.global/api/geo-stats", {
+          headers: { authorization: "Bearer test-secret-value" },
+        }),
+      );
+      assert.equal(response.status, 200);
+      const body = await response.json();
+      assert.equal(body.environment, "production");
+      assert.equal(body.keyPrefix, "obrye");
+    });
+
+    await withEnv({ GEO_STATS_TOKEN: "test-secret-value", VERCEL_ENV: undefined }, async () => {
+      const response = await geoStats(
+        new Request("https://obrye.global/api/geo-stats", {
+          headers: { authorization: "Bearer test-secret-value" },
+        }),
+      );
+      const body = await response.json();
+      assert.equal(body.environment, "development");
+      assert.equal(body.keyPrefix, "obrye-preview");
     });
   });
 });

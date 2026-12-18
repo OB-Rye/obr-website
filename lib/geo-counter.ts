@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { Redis } from "@upstash/redis";
 
 export const SITE_PREFIX = "obrye";
+export const PREVIEW_KEY_PREFIX = "obrye-preview";
 export const SITE_NAME = "obrye.global";
 export const TIMEZONE = "Europe/Oslo" as const;
 export const KEY_TTL_SECONDS = 34_560_000;
@@ -69,10 +70,17 @@ export type GeoBreakdown = {
 
 export type GeoSummary = Omit<GeoBreakdown, "from" | "to">;
 
+export type GeoEnvironment = {
+  environment: string;
+  keyPrefix: string;
+};
+
 type GeoStatsBase = {
   site: typeof SITE_NAME;
   metric: "geographical_page_views";
   timezone: typeof TIMEZONE;
+  environment: string;
+  keyPrefix: string;
   health: GeoHealth;
   rolling30d: GeoBreakdown;
 };
@@ -99,6 +107,17 @@ type RedisWrite =
   | { op: "set"; key: string; value: string };
 
 const YMD_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function resolveGeoEnvironment(): GeoEnvironment {
+  const vercelEnv = process.env.VERCEL_ENV;
+  if (vercelEnv === "production") {
+    return { environment: "production", keyPrefix: SITE_PREFIX };
+  }
+  return {
+    environment: vercelEnv || "development",
+    keyPrefix: PREVIEW_KEY_PREFIX,
+  };
+}
 
 export function resolveRedisCredentials(): { url: string; token: string } | null {
   const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "").trim();
@@ -214,11 +233,12 @@ export function planGeoHit(headers: Headers, now = new Date()): RedisWrite[] | n
   if (shouldSkipHit(headers)) return null;
   const geo = extractGeo(headers);
   const day = osloDateString(now);
-  const countryKey = `${SITE_PREFIX}:geo:country:${day}`;
-  const regionKey = `${SITE_PREFIX}:geo:region:${day}`;
-  const cityKey = `${SITE_PREFIX}:geo:city:${day}`;
-  const totalKey = `${SITE_PREFIX}:geo:total:${day}`;
-  const metaKey = `${SITE_PREFIX}:geo:meta:last_hit_at`;
+  const { keyPrefix } = resolveGeoEnvironment();
+  const countryKey = `${keyPrefix}:geo:country:${day}`;
+  const regionKey = `${keyPrefix}:geo:region:${day}`;
+  const cityKey = `${keyPrefix}:geo:city:${day}`;
+  const totalKey = `${keyPrefix}:geo:total:${day}`;
+  const metaKey = `${keyPrefix}:geo:meta:last_hit_at`;
   const regionField = `${geo.country}|${geo.region}`;
   const cityField = `${geo.country}|${geo.region}|${geo.city}`;
   return [
@@ -408,20 +428,24 @@ function uniqueDates(ranges: Array<{ from: string; to: string }>): string[] {
   return [...dates].sort();
 }
 
-async function loadGeoDays(redis: Redis, days: string[]): Promise<{
+async function loadGeoDays(
+  redis: Redis,
+  days: string[],
+  keyPrefix: string,
+): Promise<{
   byDay: Map<string, DailyCounts>;
   reachable: boolean;
   lastHitAt: string | null;
 }> {
   const pipeline = redis.pipeline();
   for (const day of days) {
-    pipeline.hgetall(`${SITE_PREFIX}:geo:country:${day}`);
-    pipeline.hgetall(`${SITE_PREFIX}:geo:region:${day}`);
-    pipeline.hgetall(`${SITE_PREFIX}:geo:city:${day}`);
-    pipeline.get(`${SITE_PREFIX}:geo:total:${day}`);
+    pipeline.hgetall(`${keyPrefix}:geo:country:${day}`);
+    pipeline.hgetall(`${keyPrefix}:geo:region:${day}`);
+    pipeline.hgetall(`${keyPrefix}:geo:city:${day}`);
+    pipeline.get(`${keyPrefix}:geo:total:${day}`);
   }
   pipeline.ping();
-  pipeline.get(`${SITE_PREFIX}:geo:meta:last_hit_at`);
+  pipeline.get(`${keyPrefix}:geo:meta:last_hit_at`);
   const results = (await pipeline.exec()) as unknown[];
   const expected = days.length * 4 + 2;
   if (!Array.isArray(results) || results.length < expected) {
@@ -450,6 +474,7 @@ async function loadGeoDays(redis: Redis, days: string[]): Promise<{
 }
 
 function statsResponse(
+  scope: GeoEnvironment,
   health: GeoHealth,
   selected: GeoBreakdown,
   rolling30d: GeoBreakdown,
@@ -459,6 +484,8 @@ function statsResponse(
     site: SITE_NAME,
     metric: "geographical_page_views",
     timezone: TIMEZONE,
+    environment: scope.environment,
+    keyPrefix: scope.keyPrefix,
     health,
     rolling30d,
   };
@@ -467,6 +494,7 @@ function statsResponse(
 }
 
 export async function getGeoStats(input?: { from?: string; to?: string }): Promise<GeoStats> {
+  const scope = resolveGeoEnvironment();
   const today = osloDateString();
   const weeklyRange = lastNDaysRange(7, today);
   const rollingRange = lastNDaysRange(30, today);
@@ -475,6 +503,7 @@ export async function getGeoStats(input?: { from?: string; to?: string }): Promi
 
   const unavailable = (health: GeoHealth) =>
     statsResponse(
+      scope,
       health,
       emptyBreakdown(selectedRange),
       emptyBreakdown(rollingRange),
@@ -509,7 +538,11 @@ export async function getGeoStats(input?: { from?: string; to?: string }): Promi
   }
 
   try {
-    const loaded = await loadGeoDays(redis, uniqueDates([selectedRange, weeklyRange, rollingRange]));
+    const loaded = await loadGeoDays(
+      redis,
+      uniqueDates([selectedRange, weeklyRange, rollingRange]),
+      scope.keyPrefix,
+    );
     if (!loaded.reachable) {
       return unavailable({
         ok: false,
@@ -525,6 +558,7 @@ export async function getGeoStats(input?: { from?: string; to?: string }): Promi
     const rolling30d = breakdownFor(loaded.byDay, rollingRange);
     const selected = custom ? breakdownFor(loaded.byDay, selectedRange) : weekly;
     return statsResponse(
+      scope,
       {
         ok: true,
         redisConfigured: true,
