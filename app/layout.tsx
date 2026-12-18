@@ -1,6 +1,7 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { GeoCounter } from "@/components/geo-counter";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "../styles/globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({
       <body className="font-sans">
         {children}
         <Analytics />
+        <GeoCounter />
       </body>
     </html>
   );
