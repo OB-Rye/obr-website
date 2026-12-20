@@ -26,9 +26,10 @@ export const metadata: Metadata = {
     description: "Unlock the blind spot slowing your global success.",
     images: [
       {
-        url: "/images/obr-social-share-v3.png?v=1", // updated social image
+        url: "https://obrye.global/social/obrye-global-share-v2.jpg?v=2",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Ole Bent Rye — Master Culture. Win Globally.",
       },
     ],
@@ -39,7 +40,12 @@ export const metadata: Metadata = {
     title: "Ole Bent Rye",
     description:
       "Seminars, coaching, and consulting to master cultural intelligence and win across borders.",
-    images: ["/images/obr-social-share-v3.png?v=1"], // updated twitter image
+    images: [
+      {
+        url: "https://obrye.global/social/obrye-global-share-v2.jpg?v=2",
+        alt: "Ole Bent Rye — Master Culture. Win Globally.",
+      },
+    ],
   },
 
   alternates: { canonical: "https://obrye.global/" },
